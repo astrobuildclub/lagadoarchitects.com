@@ -9,7 +9,7 @@ interface Props {
 }
 const { project: p } = Astro.props;
 const woorden = p.title.split(' ');
-// Projectkleur voor de paginatransitie (scripts/transitie-kleur.ts).
+// Projectkleur voor de paginatransitie (transitions/curtain-lagado.ts).
 const kleur = await kaartkleur(p);
 ---
 

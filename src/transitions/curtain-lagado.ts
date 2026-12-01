@@ -20,17 +20,23 @@ const DRIFT = 100; // px die de pagina meebeweegt bij gaan en komen
  * Interlude-laag zelf.
  */
 /**
- * Bij elke navigatie een andere projectkleur voor het vlak, zoals de intro (lijst uit Intro.astro). Op de laag
- * gezet, zodat het vlak van `leave` en dat van `enter` dezelfde kleur hebben. Zonder lijst: `--interlude-color`
- * uit tokens.scss.
+ * Kleur van het vlak, op de laag gezet zodat het vlak van `leave` en dat van `enter` dezelfde kleur hebben:
+ * 1. naar een projectpagina altijd de kleur van dat project: van de link (`data-transitie-kleur` op ProjectCard
+ *    en NextProject) of, zonder link (terug/vooruit, menu, tekstlink), uit `lagadoKleurPerPad` (Intro.astro);
+ * 2. anders een willekeurige projectkleur, steeds een andere dan de vorige (lijst uit Intro.astro).
+ * Zonder lijsten: `--interlude-color` uit tokens.scss.
  */
 let vorige = '';
 function kiesKleur(context: TransitionContext) {
-  const kleuren = (window as { lagadoKleuren?: { vlak: string }[] }).lagadoKleuren ?? [];
-  const vlakken = kleuren.map((k) => k.vlak).filter((k) => k !== vorige);
-  if (vlakken.length === 0) return;
-  vorige = vlakken[Math.floor(Math.random() * vlakken.length)];
-  context.root.style.setProperty('--interlude-color', vorige);
+  const w = window as { lagadoKleuren?: { vlak: string }[]; lagadoKleurPerPad?: Record<string, string> };
+  const pad = context.to.pathname.replace(/\/$/, '');
+  const project =
+    context.trigger?.closest<HTMLElement>('[data-transitie-kleur]')?.dataset.transitieKleur ?? w.lagadoKleurPerPad?.[pad];
+  const vlakken = (w.lagadoKleuren ?? []).map((k) => k.vlak).filter((k) => k !== vorige);
+  const kleur = project || vlakken[Math.floor(Math.random() * vlakken.length)];
+  if (!kleur) return;
+  vorige = kleur;
+  context.root.style.setProperty('--interlude-color', kleur);
 }
 
 const page = (context: TransitionContext) => [

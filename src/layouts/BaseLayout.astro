@@ -43,7 +43,10 @@ const woordmerk = { intro: maakVersie(settings.woordmerk.intro), header: maakVer
 // Intro: niet in de Presentation tool. Kleuren van alle projecten; de browser kiest er één (de CDN-cache is voor iedereen gelijk).
 // Dezelfde kleuren gebruikt de paginaovergang (curtain-lagado) voor zijn vlak.
 const introAan = settings.intro.aan && !visualEditing;
-const projectKleuren = await Promise.all((await getProjects()).map(kaartkleur));
+const projecten = await getProjects();
+const projectKleuren = await Promise.all(projecten.map(kaartkleur));
+// Per projectpagina haar kleur, voor de overgang naar dat project (ook bij terug/vooruit).
+const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.slug}`, projectKleuren[i].vlak]));
 ---
 
 <!doctype html>
@@ -94,7 +97,7 @@ const projectKleuren = await Promise.all((await getProjects()).map(kaartkleur));
   <body>
     <!-- Paginatransities (Interlude, zie TRANSITIONS.md §7): direct kind van <body>. -->
     <Interlude />
-    <Intro aan={introAan} duur={settings.intro.duur} kleuren={projectKleuren} versie={woordmerk.intro} />
+    <Intro aan={introAan} duur={settings.intro.duur} kleuren={projectKleuren} kleurPerPad={kleurPerPad} versie={woordmerk.intro} />
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
     <WordmarkDefs versies={Object.values(woordmerk)} />
     <Header settings={settings} contact={contact} />
@@ -104,7 +107,6 @@ const projectKleuren = await Promise.all((await getProjects()).map(kaartkleur));
     <Footer settings={settings} />
     <CookieConsent analytics={settings.analytics} />
     <script>
-      import '../scripts/transitie-kleur';
     </script>
     {visualEditing && <VisualEditing client:only="react" />}
     {
