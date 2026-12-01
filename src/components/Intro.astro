@@ -16,9 +16,11 @@ interface Props {
   /** Seconden dat het woordmerk staat, gerekend vanaf het begin van het laden. */
   duur: number;
   kleuren: Kaartkleur[];
+  /** Vlakkleur per projectpagina (`/projecten/<slug>`), voor de paginaovergang. */
+  kleurPerPad: Record<string, string>;
   versie?: Versie;
 }
-const { aan, duur, kleuren, versie = STANDAARD } = Astro.props;
+const { aan, duur, kleuren, kleurPerPad, versie = STANDAARD } = Astro.props;
 ---
 
 {
@@ -33,11 +35,12 @@ const { aan, duur, kleuren, versie = STANDAARD } = Astro.props;
   )
 }
 
-<script is:inline define:vars={{ aan: aan && kleuren.length > 0, duur, kleuren }}>
+<script is:inline define:vars={{ aan: aan && kleuren.length > 0, duur, kleuren, kleurPerPad }}>
   (() => {
     // Projectkleuren voor de paginaovergang (src/transitions/curtain-lagado.ts) en de footer (Footer.astro),
     // ook als de intro niet speelt.
     window.lagadoKleuren = kleuren;
+    window.lagadoKleurPerPad = kleurPerPad;
     // Alleen bij het eerste laden: na een paginawissel draait dit script opnieuw, maar dan is de laag van Interlude.
     if (window.lagadoIntro) return;
     window.lagadoIntro = true;

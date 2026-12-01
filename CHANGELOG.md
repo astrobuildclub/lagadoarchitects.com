@@ -15,6 +15,8 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Editor: menu *Downloaden* met SVG van het woordmerk op het moment op de tijdlijn, een geanimeerde SVG (SMIL) en een ZIP met alle frames (de momenten waarop alle letters stilstaan) en elke letterstand los (`src/lib/brand/svg.ts`, `zip.ts`).
 
 ### Gewijzigd
+- Paginaovergang naar een project altijd in de kleur van dat project, ook bij terug/vooruit en links zonder `data-transitie-kleur` (`lagadoKleurPerPad`); naar andere pagina's een willekeurige projectkleur. De kleurlogica zit nu op één plek (`curtain-lagado.ts`); `scripts/transitie-kleur.ts` is weg.
+- Home op touch: kaarten gaan weer open (foto in de vorm, kaart in de projectkleur) zodra ze midden in beeld staan, zoals vóór 27-10; een tik werkt ook nog. Niet bij `prefers-reduced-motion`.
 - Paginaovergang: het vlak heeft bij elke navigatie een andere projectkleur, zoals de intro, in plaats van zwart (`curtain-lagado`).
 - Links onder het projectraster op de home even groot als de kaarttitel (`step-2`) via `Doorlinks.astro`.
 - Footer: het verhaal achter de naam verschijnt woord voor woord zodra het in beeld komt, zoals de intro op een projectpagina (`words-in.ts`, nu met GSAP SplitText voor rich text via `data-words-in="split"`; lange teksten binnen ~3 s).

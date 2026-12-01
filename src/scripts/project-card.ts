@@ -5,12 +5,13 @@
 //   overige beelden uit de <template> in de kaart (zo laden ze pas als iemand ze wil zien).
 //   /projecten: de horizontale positie van de muis kiest het beeld (links het eerste, rechts het
 //   laatste). Home: elke seconde het volgende beeld. Bij pointerleave terug naar het hero-beeld.
-// - Touch (`hover: none`), home: niets bij scrollen. Een tik zet `.is-open` (de hoverstand) op de
-//   kaart; die blijft staan tijdens de paginatransitie. Gaat de vinger in een scroll over
-//   (pointercancel), dan gaat hij er weer af.
-// - Touch, /projecten: een IntersectionObserver zet `.is-open` zodra de kaart in de middelste
-//   strook van het scherm staat (rootMargin -30% boven en onder) en haalt hem weer weg als de
-//   kaart uit beeld gaat. Met reduced motion staat de hoverstand er direct.
+// - Touch (`hover: none`): een IntersectionObserver zet `.is-open` (de hoverstand) zodra de kaart in
+//   de middelste strook van het scherm staat (rootMargin -30% boven en onder) en haalt hem weer weg
+//   als de kaart uit beeld gaat. Op de home krimpt de foto dan tot de vorm in de projectkleur.
+// - Touch, home: een tik zet `.is-open` ook, zodat de hoverstand blijft staan tijdens de
+//   paginatransitie. Gaat de vinger in een scroll over (pointercancel), dan gaat hij er weer af.
+// - Reduced motion op touch: niets bij scrollen. Op /projecten staat de hoverstand er direct; op de
+//   home blijft de foto zoals hij is (alleen de tik).
 // - In de lijstweergave op /projecten gebeurt er niets; daar hangt het beeld aan de muis (hover-follow.ts).
 // - ClientRouter: start op astro:page-load, ruimt op bij astro:before-swap.
 const hover = window.matchMedia('(hover: hover)');
@@ -93,12 +94,12 @@ function init() {
     });
     if (reduce.matches) {
       overig.forEach((card) => card.classList.add('is-open'));
-    } else if (overig.length) {
+    } else {
       observer = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.target.classList.toggle('is-open', e.isIntersecting)),
         { rootMargin: '-30% 0px -30% 0px' },
       );
-      overig.forEach((card) => observer!.observe(card));
+      cards.forEach((card) => observer!.observe(card));
     }
   }
 
