@@ -16,7 +16,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Gewijzigd
 - Paginaovergang naar een project altijd in de kleur van dat project, ook bij terug/vooruit en links zonder `data-transitie-kleur` (`lagadoKleurPerPad`); naar andere pagina's een willekeurige projectkleur. De kleurlogica zit nu op één plek (`curtain-lagado.ts`); `scripts/transitie-kleur.ts` is weg.
-- Home op touch: kaarten gaan weer open (foto in de vorm, kaart in de projectkleur) zodra ze midden in beeld staan, zoals vóór 27-10; een tik werkt ook nog. Niet bij `prefers-reduced-motion`.
+- Home op touch: de kaart die het dichtst bij het midden van het scherm staat gaat open (foto zonder afdekvlak, in de projectvorm), één tegelijk; scrol je verder, dan gaat hij dicht en de volgende open (idee Victor). De tikstand is weg: een tik opent gewoon het project. Niet bij `prefers-reduced-motion`.
 - Paginaovergang: het vlak heeft bij elke navigatie een andere projectkleur, zoals de intro, in plaats van zwart (`curtain-lagado`).
 - Links onder het projectraster op de home even groot als de kaarttitel (`step-2`) via `Doorlinks.astro`.
 - Footer: het verhaal achter de naam verschijnt woord voor woord zodra het in beeld komt, zoals de intro op een projectpagina (`words-in.ts`, nu met GSAP SplitText voor rich text via `data-words-in="split"`; lange teksten binnen ~3 s).

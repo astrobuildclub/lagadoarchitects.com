@@ -5,13 +5,14 @@
 //   overige beelden uit de <template> in de kaart (zo laden ze pas als iemand ze wil zien).
 //   /projecten: de horizontale positie van de muis kiest het beeld (links het eerste, rechts het
 //   laatste). Home: elke seconde het volgende beeld. Bij pointerleave terug naar het hero-beeld.
-// - Touch (`hover: none`): een IntersectionObserver zet `.is-open` (de hoverstand) zodra de kaart in
-//   de middelste strook van het scherm staat (rootMargin -30% boven en onder) en haalt hem weer weg
-//   als de kaart uit beeld gaat. Op de home krimpt de foto dan tot de vorm in de projectkleur.
-// - Touch, home: een tik zet `.is-open` ook, zodat de hoverstand blijft staan tijdens de
-//   paginatransitie. Gaat de vinger in een scroll over (pointercancel), dan gaat hij er weer af.
+// - Touch (`hover: none`), home: één kaart tegelijk open (`.is-open`, de hoverstand: de foto zonder
+//   afdekvlak in de projectvorm), namelijk de kaart die het dichtst bij het midden van het scherm
+//   staat. Kandidaten zijn de kaarten in de middelste strook (IntersectionObserver, rootMargin -30%
+//   boven en onder); bij scrollen kiezen we opnieuw, hooguit één keer per frame. Scrol je eraf, dan
+//   gaat hij dicht en de volgende open. Geen tikstand: een tik opent gewoon het project.
+// - Touch, /projecten: elke kaart in de middelste strook staat open (kan er meer dan één zijn).
 // - Reduced motion op touch: niets bij scrollen. Op /projecten staat de hoverstand er direct; op de
-//   home blijft de foto zoals hij is (alleen de tik).
+//   home blijft het afdekvlak staan.
 // - In de lijstweergave op /projecten gebeurt er niets; daar hangt het beeld aan de muis (hover-follow.ts).
 // - ClientRouter: start op astro:page-load, ruimt op bij astro:before-swap.
 const hover = window.matchMedia('(hover: hover)');
@@ -82,30 +83,63 @@ function init() {
   if (!cards.length) return;
   const ac = new AbortController();
   let observer: IntersectionObserver | undefined;
+  let homeObserver: IntersectionObserver | undefined;
+  let frame = 0;
 
   if (hover.matches) {
     cards.forEach((card) => initMuis(card, ac.signal));
   } else {
     const home = cards.filter((card) => card.classList.contains('project-card--vlak'));
     const overig = cards.filter((card) => !home.includes(card));
-    home.forEach((card) => {
-      card.addEventListener('pointerdown', () => card.classList.add('is-open'), { signal: ac.signal });
-      card.addEventListener('pointercancel', () => card.classList.remove('is-open'), { signal: ac.signal });
-    });
     if (reduce.matches) {
       overig.forEach((card) => card.classList.add('is-open'));
     } else {
-      observer = new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.target.classList.toggle('is-open', e.isIntersecting)),
-        { rootMargin: '-30% 0px -30% 0px' },
-      );
-      cards.forEach((card) => observer!.observe(card));
+      if (overig.length) {
+        observer = new IntersectionObserver(
+          (entries) => entries.forEach((e) => e.target.classList.toggle('is-open', e.isIntersecting)),
+          { rootMargin: '-30% 0px -30% 0px' },
+        );
+        overig.forEach((card) => observer!.observe(card));
+      }
+      if (home.length) {
+        const zichtbaar = new Set<Element>();
+        let actief: Element | undefined;
+        const kies = () => {
+          frame = 0;
+          const midden = window.innerHeight / 2;
+          let beste: Element | undefined;
+          let afstand = Infinity;
+          zichtbaar.forEach((card) => {
+            const { top, height } = card.getBoundingClientRect();
+            const d = Math.abs(top + height / 2 - midden);
+            if (d < afstand) [beste, afstand] = [card, d];
+          });
+          if (beste === actief) return;
+          actief?.classList.remove('is-open');
+          beste?.classList.add('is-open');
+          actief = beste;
+        };
+        const plan = () => {
+          if (!frame) frame = requestAnimationFrame(kies);
+        };
+        homeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => (e.isIntersecting ? zichtbaar.add(e.target) : zichtbaar.delete(e.target)));
+            plan();
+          },
+          { rootMargin: '-30% 0px -30% 0px' },
+        );
+        home.forEach((card) => homeObserver!.observe(card));
+        window.addEventListener('scroll', plan, { passive: true, signal: ac.signal });
+      }
     }
   }
 
   teardown = () => {
     ac.abort();
     observer?.disconnect();
+    homeObserver?.disconnect();
+    cancelAnimationFrame(frame);
     teardown = undefined;
   };
 }
