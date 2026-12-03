@@ -53,7 +53,7 @@ export const imageRef = z.object({
   caption: text,
 });
 
-const link = z.object({ label: z.string(), href: invulplek });
+const link = z.object({ label: invulplek, href: invulplek });
 /** SEO per document. `noindex`: geen Google, sitemap, llms.txt of AI-crawlers. */
 const seo = z
   .object({ titel: text, beschrijving: text, noindex: z.boolean().optional() })
@@ -138,7 +138,7 @@ const videoBlock = z.object({
   verhouding: z.enum(['auto', '16:9', '21:9', '4:3', '1:1', '9:16']).default('auto'),
 });
 
-const kleur = z.object({ label: z.string(), hex: invulplek });
+const kleur = z.object({ label: invulplek, hex: invulplek });
 const colorsBlock = z.object({
   type: z.literal('colors'),
   kleuren: z.array(kleur).default([]),
@@ -210,9 +210,9 @@ const listBlock = z.object({
 
 const ctaBlock = z.object({
   type: z.literal('cta'),
-  tekst: z.string(),
-  label: z.string(),
-  href: z.string(),
+  tekst: invulplek,
+  label: invulplek,
+  href: invulplek,
 });
 
 const servicesBlock = z.object({
@@ -237,7 +237,7 @@ const logosBlock = z.object({
 });
 
 /** `bestand` is de URL van het bestand in Sanity. */
-const downloadItem = z.object({ label: z.string(), bestand: invulplek });
+const downloadItem = z.object({ label: invulplek, bestand: invulplek });
 const downloadsBlock = z.object({
   type: z.literal('downloads'),
   kop: text,
@@ -386,7 +386,7 @@ export const contactSchema = z.object({
     btw: text,
     architectenregister: text,
     bank: text,
-    lidmaatschappen: z.array(z.object({ label: z.string(), href })).default([]),
+    lidmaatschappen: z.array(z.object({ label: invulplek, href })).default([]),
   }),
   social: z.array(link).default([]),
   downloads: z.array(downloadItem).default([]),

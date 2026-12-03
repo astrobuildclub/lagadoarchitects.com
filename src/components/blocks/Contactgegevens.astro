@@ -9,8 +9,10 @@ type Props = BlockProps<'contactgegevens'>;
 const { block } = Astro.props;
 const c = await getContact();
 const tel = c.telefoon?.replace('(0)', '').replace(/[^\d+]/g, '');
-const social = c.social.filter((s) => s.href);
-const downloads = c.downloads.map((d) => ({ ...d, url: d.bestand })).filter((d) => d.url);
+const social = c.social.filter((s) => s.label.trim() && s.href);
+const downloads = c.downloads.map((d) => ({ ...d, url: d.bestand })).filter((d) => d.label.trim() && d.url);
+// Een nieuw lidmaatschap zonder label (nog aan het typen in de Studio) tonen we niet.
+const lidmaatschappen = c.bedrijf.lidmaatschappen.filter((l) => l.label.trim());
 const bedrijf = [
   c.bedrijf.kvk && `KvK ${c.bedrijf.kvk}`,
   c.bedrijf.btw && `btw ${c.bedrijf.btw}`,
@@ -56,12 +58,12 @@ const H = has(block.kop) ? 'h3' : 'h2';
     }
 
     {
-      (bedrijf.length > 0 || c.bedrijf.lidmaatschappen.length > 0) && (
+      (bedrijf.length > 0 || lidmaatschappen.length > 0) && (
         <section>
           <H class="contactgegevens__label">Gegevens</H>
           <ul role="list">
             {bedrijf.map((regel) => <li>{regel}</li>)}
-            {c.bedrijf.lidmaatschappen.map((l) => <li>{l.href ? <a href={l.href} rel="noopener">{l.label}</a> : l.label}</li>)}
+            {lidmaatschappen.map((l) => <li>{l.href ? <a href={l.href} rel="noopener">{l.label}</a> : l.label}</li>)}
           </ul>
         </section>
       )
