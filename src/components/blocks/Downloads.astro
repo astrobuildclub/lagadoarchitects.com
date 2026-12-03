@@ -4,7 +4,7 @@ import { has, type BlockProps } from './scope';
 type Props = BlockProps<'downloads'>;
 const { block } = Astro.props;
 // `bestand` is de URL van het bestand in Sanity.
-const items = block.items.map((d) => ({ ...d, url: d.bestand })).filter((d) => d.url);
+const items = block.items.map((d) => ({ ...d, url: d.bestand })).filter((d) => d.label.trim() && d.url);
 ---
 
 {

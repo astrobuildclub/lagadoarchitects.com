@@ -39,7 +39,7 @@ const headerVersie = settings.woordmerk.header ? maakVersie(settings.woordmerk.h
       <nav aria-label="Hoofdmenu" id="hoofdmenu">
         <ul role="list">
           {
-            settings.navigatie.map((item) => (
+            settings.navigatie.filter((item) => item.label.trim() && item.href).map((item) => (
               <li>
                 <a href={item.href} aria-current={path === item.href ? 'page' : isCurrent(item.href) ? 'true' : undefined}>
                   {item.label}

@@ -7,6 +7,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Opgelost
+- Preview in de Presentation tool gaf een 500 zodra een lijstitem (lidmaatschap, link, download, menu-item) of CTA nog geen label had. Labels zijn nu invulplekken; items zonder label worden overgeslagen.
+
 ### Toegevoegd
 - Blok **Links**: grote tekstlinks naar andere pagina's (bv. Projecten en Contact onderaan Over), in twee helften zoals onder het projectraster (`src/components/Doorlinks.astro`). Projectenpagina: veld *Links onder de projecten*.
 - Blok Contactgegevens: veld *Indeling* (twee kolommen of naast elkaar). Standaard twee kolommen.
