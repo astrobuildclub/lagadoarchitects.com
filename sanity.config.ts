@@ -9,6 +9,10 @@ import { defineConfig } from 'sanity';
 import { presentationTool } from 'sanity/presentation';
 import { structureTool } from 'sanity/structure';
 import { resolve } from './src/lib/sanity/resolve';
+// Tabblad Handleiding (standards/SANITY.md §7): eerst de LAGADO-tekst, dan de algemene uitleg over de Studio.
+import { handleiding } from './src/lib/sanity/handleiding/handleiding';
+import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
+import site from './docs/handleiding.md?raw';
 import { SINGLETONS, schemaTypes } from './schema';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'unque637';
@@ -65,6 +69,7 @@ export default defineConfig({
       resolve,
       previewUrl: { initial: previewOrigin, previewMode: { enable: '/api/preview', disable: '/api/preview/disable' } },
     }),
+    handleiding({ inhoud: [site, algemeen] }),
     nlNLLocale(),
   ],
   schema: {

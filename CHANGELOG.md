@@ -11,6 +11,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Preview in de Presentation tool gaf een 500 zodra een lijstitem (lidmaatschap, link, download, menu-item) of CTA nog geen label had. Labels zijn nu invulplekken; items zonder label worden overgeslagen.
 
 ### Toegevoegd
+- Tabblad **Handleiding** in de Studio (`/admin/handleiding`): de LAGADO-handleiding (`docs/handleiding.md`) met daaronder de algemene uitleg uit de standaard, met inhoudsopgave. Plugin via `~/Code/_standards/scripts/add-handleiding.sh`
 - Blok **Links**: grote tekstlinks naar andere pagina's (bv. Projecten en Contact onderaan Over), in twee helften zoals onder het projectraster (`src/components/Doorlinks.astro`). Projectenpagina: veld *Links onder de projecten*.
 - Blok Contactgegevens: veld *Indeling* (twee kolommen of naast elkaar). Standaard twee kolommen.
 - Woordmerkanimaties in Sanity: documenttype *Woordmerkanimatie* (één versie per document; nieuwe versie = dupliceren, geschiedenis via Sanity). De woordmerk-editor draait in het document zelf (`/brand/editor?ingebed` in een iframe, `schema/components/WoordmerkInput.tsx`): bewerken wordt een concept, publiceren zet hem live, zonder deploy. Knop *Volledig scherm* (Esc sluit) voor de brede editor. In Site-instellingen → Woordmerk kies je per plek (intro, header, footer) een versie; leeg = `woordmerk.json`.
