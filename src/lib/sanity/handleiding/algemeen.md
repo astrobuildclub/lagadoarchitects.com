@@ -1,10 +1,12 @@
 ## Werken in de Studio
 
+Knoppen staan hieronder met hun Nederlandse naam en, tussen haakjes, de Engelse. Welke je ziet, hangt af van de taal van de Studio.
+
 **Opslaan gaat vanzelf.** Alles wat je typt, wordt direct bewaard als *concept*. Bezoekers zien het nog niet.
 
-**Publiceren** doe je met de groene knop **Publiceren** rechtsonder. Daarna staat de wijziging binnen een paar minuten op de site.
+**Publiceren** doe je met de groene knop **Publiceren** (*Publish*) rechtsonder. Daarna staat de wijziging binnen een paar minuten op de site.
 
-**Voorbeeld bekijken:** open bovenaan **Presentation**. Je ziet de site met je concepten erin. Klik op een tekst of beeld in het voorbeeld, dan opent het juiste veld ernaast.
+**Voorbeeld bekijken:** open bovenaan **Presentation** (soms *Preview* genoemd). Je ziet de site met je concepten erin. Klik op een tekst of beeld in het voorbeeld, dan opent het juiste veld ernaast.
 
 **Tabbladen:** lange documenten zijn verdeeld in tabbladen. Je wisselt bovenaan het document.
 
@@ -16,16 +18,16 @@
 
 ## Terugdraaien
 
-- **Nog niet gepubliceerd:** open het menu (de puntjes) naast Publiceren en kies *Wijzigingen verwijderen*. Het document is dan weer zoals het online staat.
-- **Al gepubliceerd:** open de geschiedenis (het klokje rechtsboven in het document). Kies een eerdere versie en klik op *Herstellen*. Publiceer daarna opnieuw.
+- **Nog niet gepubliceerd:** open het menu (de puntjes) naast Publiceren en kies *Wijzigingen verwijderen* (*Discard changes*). Het document is dan weer zoals het online staat.
+- **Al gepubliceerd:** open de geschiedenis (het klokje rechtsboven in het document). Kies een eerdere versie en klik op *Herstellen* (*Restore*). Publiceer daarna opnieuw.
 - **Verwijderd:** ook een verwijderd document kun je terughalen via de geschiedenis. Vraag het je ontwikkelaar als je het niet meer kunt vinden.
 
 ## Beelden
 
 - **Uploaden:** sleep een beeld in het veld, of klik erop om er een te kiezen. Upload grote, scherpe beelden (bij voorkeur 2500 px breed of meer). De site maakt zelf de kleinere versies.
 - **Uitsnede:** klik op het potloodje bij een beeld en zet de cirkel (de *hotspot*) op het belangrijkste deel. De site snijdt het beeld rond dat punt bij, op elk schermformaat.
-- **Alt-tekst:** beschrijf kort wat er te zien is, bijvoorbeeld "Woonkamer met ronde houten trap en daklicht". Die tekst is voor mensen die de site laten voorlezen, en zoekmachines lezen hem ook. Is een beeld puur sfeer zonder informatie? Vink dan **Decoratief** aan.
-- **Hetzelfde beeld opnieuw gebruiken:** kies *Selecteren* in plaats van uploaden. Je kiest dan uit de beelden die al in de Studio staan.
+- **Alt-tekst:** beschrijf kort wat er te zien is, bijvoorbeeld "Woonkamer met ronde houten trap en daklicht". Die tekst is voor mensen die de site laten voorlezen, en zoekmachines lezen hem ook. Is een beeld puur sfeer zonder informatie? Laat de alt-tekst dan leeg, of vink **Decoratief** aan als die optie er is.
+- **Hetzelfde beeld opnieuw gebruiken:** kies *Selecteren* (*Select*) in plaats van uploaden. Je kiest dan uit de beelden die al in de Studio staan.
 
 ## Teksten
 

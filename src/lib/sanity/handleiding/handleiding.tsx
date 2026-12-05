@@ -7,8 +7,6 @@
 //   import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
 //   import site from './docs/handleiding.md?raw';
 //   plugins: [..., handleiding({ inhoud: [site, algemeen] })]
-// @sanity/icons v5 (Sanity 6): elk icoon via een eigen pad.
-import { HelpCircleIcon } from '@sanity/icons/HelpCircle';
 import { Card } from '@sanity/ui';
 import { Marked } from 'marked';
 import { useEffect, useMemo, type MouseEvent } from 'react';
@@ -20,6 +18,22 @@ export interface HandleidingOpties {
   titel?: string;
   /** Markdown, of meerdere stukken die onder elkaar komen (bv. eerst de site-eigen tekst, dan de algemene). */
   inhoud: string | string[];
+}
+
+/** Eigen icoon (vraagteken in een cirkel), zodat de plugin werkt met elke versie van @sanity/icons (Sanity 3 t/m 6). */
+function HandleidingIcoon() {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 25 25" fill="none" aria-hidden="true">
+      <circle cx="12.5" cy="12.5" r="8.5" stroke="currentColor" strokeWidth="1.2" />
+      <path
+        d="M10.5 10.5a2 2 0 1 1 2.9 1.8c-.6.3-.9.8-.9 1.4v.8"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="12.5" cy="16.75" r=".75" fill="currentColor" />
+    </svg>
+  );
 }
 
 interface Kop {
@@ -288,6 +302,6 @@ export const handleiding = definePlugin<HandleidingOpties>((opties) => {
 
   return {
     name: 'handleiding',
-    tools: [{ name: 'handleiding', title: titel, icon: HelpCircleIcon, component: Tool }],
+    tools: [{ name: 'handleiding', title: titel, icon: HandleidingIcoon, component: Tool }],
   };
 });
