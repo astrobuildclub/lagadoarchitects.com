@@ -7,6 +7,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Gewijzigd
+- Handleiding in de Studio bijgewerkt uit `_standards`: eigen icoon (los van `@sanity/icons`) en knoppen in de algemene tekst met Nederlandse én Engelse naam
+
 ### Opgelost
 - Preview in de Presentation tool gaf een 500 zodra een lijstitem (lidmaatschap, link, download, menu-item) of CTA nog geen label had. Labels zijn nu invulplekken; items zonder label worden overgeslagen.
 
