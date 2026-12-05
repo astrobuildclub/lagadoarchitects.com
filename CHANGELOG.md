@@ -8,6 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Gewijzigd
+- Intro: het woordmerk staat (bijna) over de volle breedte, met de gutter eromheen (max. 80rem in plaats van 44rem)
 - Handleiding in de Studio bijgewerkt uit `_standards`: eigen icoon (los van `@sanity/icons`) en knoppen in de algemene tekst met Nederlandse én Engelse naam
 
 ### Opgelost

@@ -82,7 +82,8 @@ const { aan, duur, kleuren, kleurPerPad, versie = STANDAARD } = Astro.props;
     clip-path: inset(0 0 0 0);
   }
   .intro__merk {
-    inline-size: min(80vw, 44rem);
+    /* Groot: over (bijna) de volle breedte, met de gutter van de site eromheen. */
+    inline-size: min(100% - var(--gutter) * 2, 80rem);
   }
   .intro .wm {
     --g: var(--intro-tekst);
