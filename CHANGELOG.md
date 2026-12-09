@@ -13,6 +13,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Gewijzigd
 - Intro: het woordmerk staat (bijna) over de volle breedte, met de gutter eromheen (max. 80rem in plaats van 44rem)
+- Handleiding: nieuw deel *Bezoekers bekijken in Umami* met zes vaste segmenten (projecten, contact, contact genomen, Instagram, Google, mobiel); dubbele slotregel weg
 - Handleiding in de Studio bijgewerkt uit `_standards`: eigen icoon (los van `@sanity/icons`) en knoppen in de algemene tekst met Nederlandse én Engelse naam
 
 ### Opgelost

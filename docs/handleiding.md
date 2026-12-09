@@ -127,12 +127,27 @@ Let op: robots en zoekmachines houden zich hier vrijwillig aan. De grote doen da
 
 **Buiten de site:** zorg voor een Google Bedrijfsprofiel en een LinkedIn-bedrijfspagina met dezelfde gegevens. Na de livegang melden we de site aan bij Google Search Console en Bing Webmaster Tools (meerdere AI-assistenten zoeken via Bing).
 
+## Bezoekers bekijken in Umami
+
+Werk je met Umami (Site-instellingen → Statistiek), dan kun je in het Umami-dashboard **segmenten** gebruiken. Een segment is een vaste set filters: je ziet dezelfde grafieken als altijd, maar alleen voor die groep bezoekers. De zes hieronder staan al klaar (bij de website → *Segments*); kies er een bovenaan het dashboard. Een nieuw segment maak je op dezelfde plek met **+ Segment**.
+
+| Segment | Filter | Wat je ziet |
+|---|---|---|
+| **Projecten** | Path *contains* `/projecten/` | Welke projecten bekeken worden, en hoe lang |
+| **Contactpagina** | Path *is* `/contact` | Hoeveel mensen bewust naar contact gaan |
+| **Contact genomen** | Event *contains* `contact-` (mail én telefoon) | Waar mensen vandaan komen die mailen of bellen: via welke site, uit welk land, op welk apparaat |
+| **Via Instagram** | Referrer *contains* `instagram` | Of bezoekers van Instagram verder kijken dan één pagina |
+| **Via Google** | Referrer *contains* `google` | Op welke pagina's mensen via Google binnenkomen |
+| **Mobiel** | Device *contains* `mobile` | Of er op de telefoon vaker gebeld wordt |
+
+Waar op de pagina iemand op het mailadres of telefoonnummer klikte (in de header, de footer of een blok), zie je bij *Events*: open het event en kijk naar **plek**.
+
+Goed om te weten: de site heeft per maand niet zoveel bezoekers, dus een segment bevat al snel maar een handvol mensen. Vergelijk liever per kwartaal dan per week, en lees de cijfers als een richting, niet als precieze meting. Umami werkt zonder cookies en herkent bezoekers daarom niet maanden later terug.
+
 ## Goed om te weten
 
 - **Er is geen contactformulier en geen ingesloten kaart**, bewust: zo hoeft de site geen gegevens van bezoekers te verwerken. Contact gaat via e-mail en telefoon; de kaart is een link.
 - **Cookies:** de site plaatst alleen cookies na toestemming. Video's vragen toestemming op de video zelf; wie *Altijd toestaan* kiest, kan dat terugdraaien via *Cookie-instellingen* onderaan de site.
 - **Wijziging niet zichtbaar?** Gepubliceerd? Wacht 5 minuten en herlaad de pagina. Nog niet goed: mail Maarten.
-
-Vragen? Mail Maarten.
 
 Vragen? Mail Maarten.
