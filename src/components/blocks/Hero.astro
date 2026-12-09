@@ -100,7 +100,7 @@ const woorden = (phrase: string) => phrase.split(' ').map((w, i, all) => (i < al
           {contact.adres.naam && <>{contact.adres.naam}<br /></>}
           {contact.adres.straat}<br />
           {contact.adres.postcode} {contact.adres.plaats}
-          {contact.telefoon && <><br /><a href={`tel:${tel}`} data-umami-event="contact-telefoon" data-umami-event-plek="hero">{contact.telefoon}</a></>}
+          {contact.telefoon && <><br /><a href={`tel:${tel}`}>{contact.telefoon}</a></>}
         </address>
       )
     }

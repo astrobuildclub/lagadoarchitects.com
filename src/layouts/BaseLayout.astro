@@ -111,6 +111,9 @@ const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.
     <Footer settings={settings} />
     <CookieConsent analytics={settings.analytics} />
     <script>
+      // Module-script: draait één keer per sessie, ook met de ClientRouter.
+      import { initStatistiek } from '../lib/statistiek';
+      initStatistiek();
     </script>
     {visualEditing && <VisualEditing client:only="react" />}
     {

@@ -29,10 +29,9 @@ const H = has(block.kop) ? 'h3' : 'h2';
       <H class="contactgegevens__label">Contact</H>
       {c.contactpersoon && <p>{c.contactpersoon.naam}{c.contactpersoon.rol && <span class="muted"><br />{c.contactpersoon.rol}</span>}</p>}
       <p>
-        {/* data-umami-event: klik telt als event in Umami (cookieloos); zonder Umami doet het niets. */}
-        {c.email && <a href={`mailto:${c.email}`} data-umami-event="contact-mail" data-umami-event-plek="contactgegevens">{c.email}</a>}
+        {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
         {c.email && c.telefoon && <br />}
-        {c.telefoon && <a href={`tel:${tel}`} data-umami-event="contact-telefoon" data-umami-event-plek="contactgegevens">{c.telefoon}</a>}
+        {c.telefoon && <a href={`tel:${tel}`}>{c.telefoon}</a>}
       </p>
     </section>
 
