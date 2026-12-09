@@ -377,6 +377,16 @@ doek.addEventListener('keydown', (e) => {
   const s = e.shiftKey ? 0.5 : 1;
   const richting: Record<string, [number, number]> = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] };
   const hoek: Record<string, Hoek> = { r: 'r', s: 's', x: '' };
+  if (e.key === '+' || e.key === '=') {
+    e.preventDefault();
+    sel.punt = [k, i];
+    return puntErbij();
+  }
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    e.preventDefault();
+    sel.punt = [k, i];
+    return puntWeg();
+  }
   const r = richting[e.key];
   const h = hoek[e.key.toLowerCase()];
   if (!r && h === undefined) return;
@@ -397,6 +407,8 @@ function renderPunt() {
   const p = sel.punt ? stand().vorm[sel.punt[0]][sel.punt[1]] : null;
   const velden = ['p-x', 'p-y', 'p-type', 'p-maat'].map((id) => $<HTMLInputElement>(id));
   velden.forEach((v) => (v.disabled = !p));
+  $<HTMLButtonElement>('p-erbij').disabled = !p;
+  $<HTMLButtonElement>('p-weg').disabled = !p || stand().vorm[sel.punt![0]].length <= MIN_PUNTEN;
   $('punt-naam').textContent = p && sel.punt ? `${sel.punt[0] === 0 ? 'buitenrand' : `gat ${sel.punt[0]}`} · ${sel.punt[1] + 1}` : 'kies een punt';
   if (!p) return;
   const [x, y, type, maat] = velden;
@@ -417,6 +429,39 @@ $<HTMLInputElement>('p-x').addEventListener('change', (e) => zetPunt((p) => (p.x
 $<HTMLInputElement>('p-y').addEventListener('change', (e) => zetPunt((p) => (p.y = klemBlok(+(e.target as HTMLInputElement).value))));
 $<HTMLSelectElement>('p-type').addEventListener('change', (e) => zetPunt((p) => (p.t = (e.target as HTMLSelectElement).value as Hoek)));
 $<HTMLSelectElement>('p-maat').addEventListener('change', (e) => zetPunt((p) => (p.m = +(e.target as HTMLSelectElement).value)));
+
+/**
+ * Punt erbij of weg. Morphen vraagt evenveel punten in elke stand, dus dit gebeurt in alle standen van de
+ * variant die je bewerkt (groot of klein) tegelijk. Een nieuw punt komt na het gekozen punt, midden op de rand
+ * naar het volgende: in elke stand op zijn eigen rand, zodat geen enkele vorm verandert.
+ */
+const MIN_PUNTEN = 3;
+function puntErbij() {
+  if (!sel.punt) return;
+  const [k, i] = sel.punt;
+  wijzig(() => {
+    for (const s of deel().standen) {
+      const c = s.vorm[k];
+      const a = c[i];
+      const b = c[(i + 1) % c.length];
+      c.splice(i + 1, 0, { x: +((a.x + b.x) / 2).toFixed(3), y: +((a.y + b.y) / 2).toFixed(3), t: '', m: 1 });
+    }
+    sel.punt = [k, i + 1];
+  });
+  meld(`Punt toegevoegd in alle ${deel().standen.length} standen${klein() ? ' van de kleine variant' : ''}. Versleep het in de stand waar het iets moet doen.`);
+}
+function puntWeg() {
+  if (!sel.punt) return;
+  const [k, i] = sel.punt;
+  if (stand().vorm[k].length <= MIN_PUNTEN) return meld(`Een contour heeft minstens ${MIN_PUNTEN} punten.`, true);
+  wijzig(() => {
+    for (const s of deel().standen) s.vorm[k].splice(i, 1);
+    sel.punt = [k, Math.max(0, i - 1)];
+  });
+  meld(`Punt verwijderd uit alle ${deel().standen.length} standen${klein() ? ' van de kleine variant' : ''}.`);
+}
+$('p-erbij').addEventListener('click', puntErbij);
+$('p-weg').addEventListener('click', puntWeg);
 
 /* Paneel: stand en begin */
 

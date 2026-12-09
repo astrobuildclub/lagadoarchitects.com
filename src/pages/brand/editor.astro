@@ -55,7 +55,8 @@ export const prerender = true;
       </svg>
       <p class="hulp">
         Slepen klikt vast op hele blokken, met <kbd>Shift</kbd> op halve. Met het toetsenbord: <kbd>Tab</kbd> naar een punt,
-        pijltjes verplaatsen (<kbd>Shift</kbd> = half blok), <kbd>R</kbd> rond, <kbd>S</kbd> schuin, <kbd>X</kbd> recht. De vorige
+        pijltjes verplaatsen (<kbd>Shift</kbd> = half blok), <kbd>R</kbd> rond, <kbd>S</kbd> schuin, <kbd>X</kbd> recht,
+        <kbd>+</kbd> punt erbij, <kbd>Delete</kbd> punt weg. De vorige
         frame staat licht op de achtergrond. Punten op dezelfde plek tonen een getal.
       </p>
     </section>
@@ -85,6 +86,14 @@ export const prerender = true;
             </select>
           </label>
         </div>
+        <div class="knoppen">
+          <button type="button" class="knop" id="p-erbij" aria-keyshortcuts="+">Punt erbij</button>
+          <button type="button" class="knop" id="p-weg" aria-keyshortcuts="Delete">Punt weg</button>
+        </div>
+        <p class="noot muted">
+          Erbij zet een punt na het gekozen punt, midden op de rand. Erbij en weg gelden voor alle standen van deze letter
+          (groot of klein apart), anders kan hij niet morphen.
+        </p>
       </section>
 
       <section class="vak" aria-labelledby="stand-kop">
@@ -477,6 +486,11 @@ export const prerender = true;
   }
   .breed {
     grid-column: 1 / -1;
+  }
+  .knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
   }
   input:not([type='range'], [type='file']),
   select {
