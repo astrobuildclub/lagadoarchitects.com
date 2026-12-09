@@ -38,6 +38,10 @@ const structuredData = [organizationJsonLd(settings, contact), websiteJsonLd(set
 // Alleen in de iframe van de Presentation tool, met een geldige preview-cookie (middleware.ts).
 const visualEditing = Astro.locals.visualEditing;
 const stats = settings.analytics;
+// Umami telt alleen op het echte domein (`site` in astro.config): staging, deploy previews en netlify.app
+// laden het script wel, maar sturen niets.
+const siteHost = Astro.site?.hostname.replace(/^www\./, '');
+const umamiDomeinen = siteHost ? `${siteHost},www.${siteHost}` : undefined;
 // Woordmerkversies uit de Site-instellingen (leeg = woordmerk.json); de defs krijgen ze allemaal.
 const woordmerk = { intro: maakVersie(settings.woordmerk.intro), header: maakVersie(settings.woordmerk.header), footer: maakVersie(settings.woordmerk.footer) };
 // Intro: niet in de Presentation tool. Kleuren van alle projecten; de browser kiest er één (de CDN-cache is voor iedereen gelijk).
@@ -83,7 +87,7 @@ const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.
       // Cookieloze statistiek: geen toestemming nodig (zie src/lib/consent.ts). Niet in dev en niet in de
       // preview van de Studio, zodat redacteuren niet meetellen. Google Analytics laadt pas na toestemming.
       !import.meta.env.DEV && !visualEditing && stats?.dienst === 'umami' && stats.umamiId && (
-        <script is:inline defer src={stats.umamiScript || 'https://cloud.umami.is/script.js'} data-website-id={stats.umamiId} />
+        <script is:inline defer src={stats.umamiScript || 'https://cloud.umami.is/script.js'} data-website-id={stats.umamiId} data-domains={umamiDomeinen} />
       )
     }
     {
@@ -107,6 +111,9 @@ const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.
     <Footer settings={settings} />
     <CookieConsent analytics={settings.analytics} />
     <script>
+      // Module-script: draait één keer per sessie, ook met de ClientRouter.
+      import { initStatistiek } from '../lib/statistiek';
+      initStatistiek();
     </script>
     {visualEditing && <VisualEditing client:only="react" />}
     {
