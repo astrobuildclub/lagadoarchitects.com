@@ -11,7 +11,8 @@ declare global {
 
 /** Waar de link stond: header, footer of het blok (eerste class van de section), anders "pagina". */
 function plek(link: HTMLAnchorElement): string {
-  const ouder = link.closest('header, footer, section');
+  // section[class]: kolommen binnen een blok (Contactgegevens) zijn kale <section>s; het blok zelf heeft een class.
+  const ouder = link.closest('header, footer, section[class]');
   if (!ouder) return 'pagina';
   if (ouder.matches('header, footer')) return ouder.tagName.toLowerCase();
   return ouder.classList[0] ?? 'pagina';
