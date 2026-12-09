@@ -17,7 +17,7 @@ const kopWissel = block.kopWissel.filter((w) => has(w));
 const subkopWissel = block.subkopWissel.filter((w) => has(w));
 const wisselt = kopWissel.length > 1 || subkopWissel.length > 1;
 const contact = block.adres ? await getContact() : undefined;
-const tel = contact?.telefoon?.replace(/[^\d+]/g, '').replace('(0)', '');
+const tel = contact?.telefoon?.replace('(0)', '').replace(/[^\d+]/g, '');
 // Alleen kop en subkop (Figma 447:2103): twee brede kolommen in grote letters.
 const groot = !contact && !has(block.tekst);
 
@@ -100,7 +100,7 @@ const woorden = (phrase: string) => phrase.split(' ').map((w, i, all) => (i < al
           {contact.adres.naam && <>{contact.adres.naam}<br /></>}
           {contact.adres.straat}<br />
           {contact.adres.postcode} {contact.adres.plaats}
-          {contact.telefoon && <><br /><a href={`tel:${tel}`}>{contact.telefoon}</a></>}
+          {contact.telefoon && <><br /><a href={`tel:${tel}`} data-umami-event="contact-telefoon" data-umami-event-plek="hero">{contact.telefoon}</a></>}
         </address>
       )
     }

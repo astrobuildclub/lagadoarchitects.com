@@ -96,6 +96,7 @@ TODO.md              Openstaande projecttaken
 
 - Geen banner vooraf. Video's (YouTube nocookie, Vimeo `dnt=1`) laden pas na klik/akkoord op de video zelf; geen externe thumbnails.
 - Statistiek: Site-instellingen → Statistiek. Umami of Plausible (cookieloos, geen toestemming nodig), of Google Analytics (pas na toestemming, dan wel een banner). Noem de dienst in de privacyverklaring.
+- Umami telt alleen op het domein uit `site` (astro.config, met en zonder `www.`): staging, deploy previews en netlify.app sturen niets. Klikken op mailadres en telefoonnummer zijn events (`contact-mail`, `contact-telefoon`, met `plek`), via `data-umami-event` op de links. In Umami staan de goal *Contactpagina bekeken* en de funnel *Home → projecten → contact*.
 - Cookie-instellingen in footer en op `/privacy`.
 - Doel: WCAG 2.2 AA (semantiek, focus, `prefers-reduced-motion`).
 - SEO: titel + beschrijving, canonical, Open Graph/Twitter, JSON-LD (`ArchitectureFirm` en `WebSite` op elke pagina, `CreativeWork` + breadcrumbs per project), sitemap, `robots.txt` (AI-training en AI-zoekmachines uit te zetten in Site-instellingen → SEO; pagina's met *Verbergen voor zoekmachines* dicht voor AI-crawlers), `llms.txt` (intro in Site-instellingen → SEO).
