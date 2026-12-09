@@ -54,7 +54,8 @@ export const prerender = true;
       <svg id="doek" class="doek" viewBox="-1.5 -1.5 13 13" aria-label="Tekenvlak: kies een punt en versleep het, of gebruik Tab en de pijltjestoetsen">
       </svg>
       <p class="hulp">
-        Slepen klikt vast op hele blokken, met <kbd>Shift</kbd> op halve. Met het toetsenbord: <kbd>Tab</kbd> naar een punt,
+        Slepen klikt vast op hele blokken, met <kbd>Shift</kbd> op halve. Op een rasterpunt op de rand verschijnt een
+        plusje: klik of sleep om daar een punt toe te voegen. Met het toetsenbord: <kbd>Tab</kbd> naar een punt,
         pijltjes verplaatsen (<kbd>Shift</kbd> = half blok), <kbd>R</kbd> rond, <kbd>S</kbd> schuin, <kbd>X</kbd> recht,
         <kbd>+</kbd> punt erbij, <kbd>Delete</kbd> punt weg. De vorige
         frame staat licht op de achtergrond. Punten op dezelfde plek tonen een getal.
@@ -432,6 +433,38 @@ export const prerender = true;
   }
   .doek :global(.punt.is-gekozen .teken) {
     fill: var(--ed-accent);
+  }
+  /* Plusje op een rasterpunt op de rand: verschijnt bij hover; zonder hover (touch) altijd zwak zichtbaar. */
+  .doek :global(.erbij) {
+    cursor: copy;
+  }
+  .doek :global(.erbij .raak) {
+    fill: transparent;
+  }
+  .doek :global(.erbij .teken) {
+    fill: var(--ed-accent);
+  }
+  .doek :global(.erbij .plus) {
+    stroke: var(--color-bg);
+    stroke-width: 0.07;
+    stroke-linecap: round;
+  }
+  .doek :global(.erbij :is(.teken, .plus)) {
+    opacity: 0.35;
+    transition: opacity 0.12s;
+  }
+  @media (hover: hover) {
+    .doek :global(.erbij :is(.teken, .plus)) {
+      opacity: 0;
+    }
+  }
+  .doek :global(.erbij:hover :is(.teken, .plus)) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .doek :global(.erbij :is(.teken, .plus)) {
+      transition: none;
+    }
   }
   .doek :global(.aantal) {
     fill: var(--ed-accent);

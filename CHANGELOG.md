@@ -9,6 +9,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Toegevoegd
 - Woordmerk-editor: punt erbij (midden op de rand na het gekozen punt) en punt weg, in alle standen van de letter tegelijk zodat hij blijft morphen; ook met `+` en `Delete`
+- Woordmerk-editor: op een rasterpunt op de rand verschijnt bij hover een plusje; klik of sleep om daar een punt toe te voegen
 
 ### Gewijzigd
 - Intro: het woordmerk staat (bijna) over de volle breedte, met de gutter eromheen (max. 80rem in plaats van 44rem)
