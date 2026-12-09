@@ -41,7 +41,7 @@ Instellingen die voor de hele site gelden, verdeeld over tabs:
 | **Algemeen** | Sitenaam, payoff, adres van de site |
 | **Menu** | Het hoofdmenu (max. 5 items) |
 | **Footer** | De vier kolommen onderaan. Een link naar `#cookies` wordt de knop *Cookie-instellingen*. Nieuwe regel: Shift+Enter |
-| **Woordmerk** | Welke woordmerkanimatie in de intro, de header en de footer staat (leeg = de standaardversie), en de intro aan/uit met de duur. Een animatie bewerk je onder *Woordmerkanimaties*: versleep de hoekpunten in de editor en publiceer; een nieuwe versie maak je door er een te dupliceren |
+| **Woordmerk** | Welke woordmerkanimatie in de intro, de header en de footer staat (leeg = de standaardversie), en de intro aan/uit met de duur. Een animatie bewerk je onder *Woordmerkanimaties*: versleep de hoekpunten in de editor en publiceer (een punt erbij: klik op het plusje dat op de rand verschijnt, of gebruik *Punt erbij*; *Punt weg* haalt er een af. Dat geldt voor alle standen van die letter tegelijk); een nieuwe versie maak je door er een te dupliceren |
 | **Statistiek** | Bezoekersstatistiek: Umami of Plausible (zonder cookies) of Google Analytics (vraagt eerst toestemming). Er telt alleen bezoek op lagadoarchitects.com, niet op de testversie. In Umami zie je ook wie op het mailadres of telefoonnummer klikt (bij *Events*) |
 | **SEO** | Titelpatroon, standaardbeschrijving, standaard deelafbeelding (bij delen op LinkedIn of WhatsApp), intro voor AI-assistenten, AI-training en AI-zoekmachines aan/uit (zie [Gevonden worden in Google en AI-assistenten](#gevonden-worden-in-google-en-ai-assistenten)) |
 

@@ -279,6 +279,15 @@ function renderDoek() {
     delen.push(`<text class="aantal" x="${x * BLOK + 0.4}" y="${y * BLOK - 0.4}">${n}</text>`);
   });
 
+  // Rasterpunten op een rand waar nog geen punt staat: een plusje bij hover, klikken of slepen zet er een punt.
+  for (const [k, i, u, x, y] of plusPlekken()) {
+    const cx = x * BLOK;
+    const cy = y * BLOK;
+    delen.push(
+      `<g class="erbij" data-k="${k}" data-i="${i}" data-u="${u}" aria-hidden="true"><circle class="raak" cx="${cx}" cy="${cy}" r="0.4"/><circle class="teken" cx="${cx}" cy="${cy}" r="0.26"/><path class="plus" d="M${cx - 0.14} ${cy}h0.28M${cx} ${cy - 0.14}v0.28"/></g>`,
+    );
+  }
+
   stand().vorm.forEach((c, k) =>
     c.forEach((p, i) => {
       const gekozen = sel.punt?.[0] === k && sel.punt?.[1] === i;
@@ -299,6 +308,31 @@ function renderDoek() {
   doek.innerHTML = delen.join('');
 }
 
+/** [contour, punt ervoor, fractie op de rand, x, y] voor elk heel rasterpunt op een rand zonder punt. */
+function plusPlekken(): [number, number, number, number, number][] {
+  const vorm = stand().vorm;
+  const bezet = new Set(vorm.flatMap((c) => c.map((p) => `${p.x},${p.y}`)));
+  const uit: [number, number, number, number, number][] = [];
+  vorm.forEach((c, k) =>
+    c.forEach((a, i) => {
+      const b = c[(i + 1) % c.length];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lengte = Math.max(Math.abs(dx), Math.abs(dy));
+      if (lengte < 1e-9) return;
+      for (let x = Math.ceil(Math.min(a.x, b.x)); x <= Math.floor(Math.max(a.x, b.x)); x++)
+        for (let y = Math.ceil(Math.min(a.y, b.y)); y <= Math.floor(Math.max(a.y, b.y)); y++) {
+          if (Math.abs(dx * (y - a.y) - dy * (x - a.x)) > 1e-9 || bezet.has(`${x},${y}`)) continue;
+          const u = Math.abs(dx) >= Math.abs(dy) ? (x - a.x) / dx : (y - a.y) / dy;
+          if (u <= 1e-9 || u >= 1 - 1e-9) continue;
+          bezet.add(`${x},${y}`);
+          uit.push([k, i, +u.toFixed(4), x, y]);
+        }
+    }),
+  );
+  return uit;
+}
+
 let sleep: { pointer: number; k: number; i: number; voor: string; veranderd: boolean } | null = null;
 
 function rasterPunt(e: PointerEvent): [number, number] {
@@ -309,6 +343,20 @@ function rasterPunt(e: PointerEvent): [number, number] {
 }
 
 doek.addEventListener('pointerdown', (e) => {
+  const plus = (e.target as Element).closest<SVGGElement>('.erbij');
+  if (plus) {
+    // Punt erbij en meteen vastpakken: loslaten zonder slepen laat het op de rand staan.
+    e.preventDefault();
+    const voor = momentopname();
+    voegIn(+plus.dataset.k!, +plus.dataset.i!, +plus.dataset.u!);
+    const [k, i] = sel.punt!;
+    sleep = { pointer: e.pointerId, k, i, voor, veranderd: true };
+    doek.setPointerCapture(e.pointerId);
+    renderDoek();
+    renderPunt();
+    meldErbij();
+    return;
+  }
   const g = (e.target as Element).closest<SVGGElement>('.punt');
   if (!g) {
     sel.punt = null;
@@ -377,6 +425,16 @@ doek.addEventListener('keydown', (e) => {
   const s = e.shiftKey ? 0.5 : 1;
   const richting: Record<string, [number, number]> = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] };
   const hoek: Record<string, Hoek> = { r: 'r', s: 's', x: '' };
+  if (e.key === '+' || e.key === '=') {
+    e.preventDefault();
+    sel.punt = [k, i];
+    return puntErbij();
+  }
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    e.preventDefault();
+    sel.punt = [k, i];
+    return puntWeg();
+  }
   const r = richting[e.key];
   const h = hoek[e.key.toLowerCase()];
   if (!r && h === undefined) return;
@@ -397,6 +455,8 @@ function renderPunt() {
   const p = sel.punt ? stand().vorm[sel.punt[0]][sel.punt[1]] : null;
   const velden = ['p-x', 'p-y', 'p-type', 'p-maat'].map((id) => $<HTMLInputElement>(id));
   velden.forEach((v) => (v.disabled = !p));
+  $<HTMLButtonElement>('p-erbij').disabled = !p;
+  $<HTMLButtonElement>('p-weg').disabled = !p || stand().vorm[sel.punt![0]].length <= MIN_PUNTEN;
   $('punt-naam').textContent = p && sel.punt ? `${sel.punt[0] === 0 ? 'buitenrand' : `gat ${sel.punt[0]}`} · ${sel.punt[1] + 1}` : 'kies een punt';
   if (!p) return;
   const [x, y, type, maat] = velden;
@@ -417,6 +477,46 @@ $<HTMLInputElement>('p-x').addEventListener('change', (e) => zetPunt((p) => (p.x
 $<HTMLInputElement>('p-y').addEventListener('change', (e) => zetPunt((p) => (p.y = klemBlok(+(e.target as HTMLInputElement).value))));
 $<HTMLSelectElement>('p-type').addEventListener('change', (e) => zetPunt((p) => (p.t = (e.target as HTMLSelectElement).value as Hoek)));
 $<HTMLSelectElement>('p-maat').addEventListener('change', (e) => zetPunt((p) => (p.m = +(e.target as HTMLSelectElement).value)));
+
+/**
+ * Punt erbij of weg. Morphen vraagt evenveel punten in elke stand, dus dit gebeurt in alle standen van de
+ * variant die je bewerkt (groot of klein) tegelijk. Een nieuw punt komt na het gekozen punt, midden op de rand
+ * naar het volgende: in elke stand op zijn eigen rand, zodat geen enkele vorm verandert.
+ */
+const MIN_PUNTEN = 3;
+/**
+ * Voegt in elke stand een punt in na punt i van contour k, op fractie u van de rand naar het volgende punt.
+ * Zo valt het overal op de rand en verandert geen vorm.
+ */
+function voegIn(k: number, i: number, u: number) {
+  for (const s of deel().standen) {
+    const c = s.vorm[k];
+    const a = c[i];
+    const b = c[(i + 1) % c.length];
+    c.splice(i + 1, 0, { x: +(a.x + (b.x - a.x) * u).toFixed(3), y: +(a.y + (b.y - a.y) * u).toFixed(3), t: '', m: 1 });
+  }
+  sel.punt = [k, i + 1];
+}
+const meldErbij = () =>
+  meld(`Punt toegevoegd in alle ${deel().standen.length} standen${klein() ? ' van de kleine variant' : ''}. Versleep het in de stand waar het iets moet doen.`);
+function puntErbij() {
+  if (!sel.punt) return;
+  const [k, i] = sel.punt;
+  wijzig(() => voegIn(k, i, 0.5));
+  meldErbij();
+}
+function puntWeg() {
+  if (!sel.punt) return;
+  const [k, i] = sel.punt;
+  if (stand().vorm[k].length <= MIN_PUNTEN) return meld(`Een contour heeft minstens ${MIN_PUNTEN} punten.`, true);
+  wijzig(() => {
+    for (const s of deel().standen) s.vorm[k].splice(i, 1);
+    sel.punt = [k, Math.max(0, i - 1)];
+  });
+  meld(`Punt verwijderd uit alle ${deel().standen.length} standen${klein() ? ' van de kleine variant' : ''}.`);
+}
+$('p-erbij').addEventListener('click', puntErbij);
+$('p-weg').addEventListener('click', puntWeg);
 
 /* Paneel: stand en begin */
 
