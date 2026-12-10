@@ -90,6 +90,18 @@ export function maakKlein(l: WoordmerkData['letters'][number], naam = l.id): Kle
   return { standen, stappen, duur, anim: { keyTimes, values } };
 }
 
+/**
+ * Kleine variant van een versie uit Sanity: dezelfde vormen en frames als de grote, maar één keer in plaats van in
+ * een lus. De stilstand van het eerste frame wordt de wachttijd (elke letter 0,12 s na de vorige, zoals in
+ * woordmerk.json). Duurt dat langer dan KLEIN_MAX, dan speelt de hele beweging evenredig sneller.
+ */
+function maakEenmalig(l: Letter, i: number): Klein {
+  const stappen = l.stappen.map((s, n) => (n === 0 ? { ...s, vast: 0.2 + i * 0.12 } : s));
+  if (stappen.length < 2) return { standen: l.standen, stappen, duur: 0, anim: null };
+  const { duur, keyTimes, values } = animatie(l.standen.map((s) => s.vorm!), stappen, `${l.id} eenmalig`);
+  return { standen: l.standen, stappen, duur: Math.min(duur, KLEIN_MAX), anim: { keyTimes, values } };
+}
+
 /** Letters uitrekenen uit woordmerk-data: uit woordmerk.json of uit een woordmerkdocument in Sanity. */
 export function bouwLetters(data: WoordmerkData): Letter[] {
   return data.letters.map((l, i) => {
@@ -184,7 +196,7 @@ export function maakVersie(doc: { id: string; naam?: string; data: WoordmerkData
   const hit = versies.get(cacheSleutel);
   if (hit) return hit;
   try {
-    const versie = { sleutel, letters: bouwLetters(doc.data) };
+    const versie = { sleutel, letters: bouwLetters(doc.data).map((l, i) => ({ ...l, klein: maakEenmalig(l, i) })) };
     versies.set(cacheSleutel, versie);
     return versie;
   } catch (e) {

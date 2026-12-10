@@ -6,15 +6,20 @@
 // Kleine variant: eigen standen en een glyph per letter (#wm-k-gL …) die één keer speelt (begin="indefinite"),
 // gestart door het script hieronder bij laden en bij hover of focus. Zonder JavaScript staat hij stil.
 // Versies: de standaardversie (woordmerk.json) staat er altijd; andere versies uit Sanity (`versies`) krijgen
-// eigen ids (`#wm-<sleutel>-L1`, zie idVan in wordmark.ts). De kleine variant en de schetsen alleen standaard.
+// eigen ids (`#wm-<sleutel>-L1`, zie idVan in wordmark.ts). De kleine variant staat er standaard en voor de versie
+// in `klein` (de header); de schetsen alleen standaard.
 import { LETTERS, SCHETSEN, STANDAARD, idVan, type Versie } from '../../lib/brand/wordmark';
 
 interface Props {
   /** Extra versies naast de standaard (dubbele worden overgeslagen). */
   versies?: Versie[];
+  /** Versie die ook de kleine variant nodig heeft (header); moet ook in `versies` staan. */
+  klein?: Versie;
 }
-const { versies = [] } = Astro.props;
-const alle = [STANDAARD, ...versies].filter((v, i, rij) => rij.findIndex((w) => w.sleutel === v.sleutel) === i);
+const { versies = [], klein = STANDAARD } = Astro.props;
+const uniek = (rij: Versie[]) => rij.filter((v, i) => rij.findIndex((w) => w.sleutel === v.sleutel) === i);
+const alle = uniek([STANDAARD, ...versies]);
+const metKlein = uniek([STANDAARD, klein]);
 
 const grootIds = new Set(LETTERS.flatMap((l) => l.standen.map((s) => s.id)));
 const kleinStanden = LETTERS.flatMap((l) => l.klein.standen).filter((s) => !grootIds.has(s.id));
@@ -49,23 +54,25 @@ const kleinStanden = LETTERS.flatMap((l) => l.klein.standen).filter((s) => !groo
     }
     {kleinStanden.map((s) => <path id={`wm-${s.id}`} class="wm-gp" d={s.d} fill-rule="evenodd" />)}
     {
-      LETTERS.map((l) => (
-        <g id={`wm-k-${l.id}`}>
-          <path class="wm-gp" d={l.klein.standen[l.klein.stappen[0].stand].d} fill-rule="evenodd">
-            {l.klein.anim && (
-              <animate
-                class="wm-k-anim"
-                attributeName="d"
-                dur={`${l.klein.duur}s`}
-                begin="indefinite"
-                calcMode="linear"
-                keyTimes={l.klein.anim.keyTimes}
-                values={l.klein.anim.values}
-              />
-            )}
-          </path>
-        </g>
-      ))
+      metKlein.flatMap((v) =>
+        v.letters.map((l) => (
+          <g id={idVan(v, `k-${l.id}`)}>
+            <path class="wm-gp" d={l.klein.standen[l.klein.stappen[0].stand].d} fill-rule="evenodd">
+              {l.klein.anim && (
+                <animate
+                  class="wm-k-anim"
+                  attributeName="d"
+                  dur={`${l.klein.duur}s`}
+                  begin="indefinite"
+                  calcMode="linear"
+                  keyTimes={l.klein.anim.keyTimes}
+                  values={l.klein.anim.values}
+                />
+              )}
+            </path>
+          </g>
+        )),
+      )
     }
   </defs>
 </svg>
@@ -73,6 +80,8 @@ const kleinStanden = LETTERS.flatMap((l) => l.klein.standen).filter((s) => !groo
 <script>
   // Kleine variant één keer afspelen: bij laden en bij hover of focus op het woordmerk (of de link eromheen).
   // Niet bij reduced motion of pauze; dan toont de CSS de stilstaande versie.
+  // Ligt de intro of een paginatransitie (Interlude) er nog overheen, dan wachten we op `interlude:idle`: anders is
+  // de beweging voorbij voordat je de header ziet. Zelfde patroon als words-in.ts.
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'wmPauze' in document.documentElement.dataset;
   let klaar = 0;
 
@@ -92,10 +101,13 @@ const kleinStanden = LETTERS.flatMap((l) => l.klein.standen).filter((s) => !groo
       doel.addEventListener('pointerenter', speel);
       doel.addEventListener('focusin', speel);
     });
-    speel();
+    const staat = document.querySelector<HTMLElement>('[data-interlude]')?.dataset.state;
+    if (staat && staat !== 'idle') document.addEventListener('interlude:idle', speel, { once: true });
+    else speel();
   }
 
   document.addEventListener('astro:page-load', koppel);
+  document.addEventListener('astro:before-swap', () => document.removeEventListener('interlude:idle', speel));
   if (!document.querySelector('meta[name="astro-view-transitions-enabled"]')) koppel();
 </script>
 
