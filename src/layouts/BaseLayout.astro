@@ -103,7 +103,7 @@ const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.
     <Interlude />
     <Intro aan={introAan} duur={settings.intro.duur} kleuren={projectKleuren} kleurPerPad={kleurPerPad} versie={woordmerk.intro} />
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
-    <WordmarkDefs versies={Object.values(woordmerk)} />
+    <WordmarkDefs versies={Object.values(woordmerk)} klein={woordmerk.header} />
     <Header settings={settings} contact={contact} />
     <main id="inhoud" tabindex="-1">
       <slot />

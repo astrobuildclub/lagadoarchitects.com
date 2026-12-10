@@ -65,9 +65,9 @@ Gebruik `--vorm-radius` en `--vorm-clip` op het vlak; geen eigen `border-radius`
 - Tegelversie: tegels van 7 × 7 blokken (14 eenheden), letter met één blok marge. viewBox `0 0 84 14`.
 - Standen en de lus per letter staan in `src/lib/brand/woordmerk.json`; `wordmark.ts` leest dat in en `raster.ts` maakt er SVG-paden en de animatie van.
 - Bewerken kan in de editor op `/brand/editor`: punten slepen, hoeken schuin of rond, frames met ease en duur. Exporteren geeft een nieuwe `woordmerk.json`. Met de keuze Groot/Klein bewerk je beide varianten; onderaan staat het woordmerk op ware grootte.
-- **Versies:** naast `woordmerk.json` (de standaard) staan versies in Sanity als *Woordmerkanimatie*. De editor draait daar in het document. Per plek (intro, header, footer) kies je een versie in Site-instellingen → Woordmerk. Elke versie krijgt eigen ids in de defs (`#wm-<sleutel>-L1`, `idVan()` in `wordmark.ts`); `<Wordmark versie={…} />` en `<WordmarkDefs versies={[…]} />`. De kleine variant bestaat alleen in de standaardversie.
+- **Versies:** naast `woordmerk.json` (de standaard) staan versies in Sanity als *Woordmerkanimatie*. De editor draait daar in het document. Per plek (intro, header, footer) kies je een versie in Site-instellingen → Woordmerk. Elke versie krijgt eigen ids in de defs (`#wm-<sleutel>-L1`, `idVan()` in `wordmark.ts`); `<Wordmark versie={…} />` en `<WordmarkDefs versies={[…]} klein={…} />` (`klein` = de versie van de header). Als kleine variant speelt een versie uit Sanity zijn gewone vormen en frames, maar één keer (`maakEenmalig()`); de eigen, rustiger vormen hieronder horen bij de standaardversie.
 - **Downloads** in de editor: het woordmerk op één moment, geanimeerd (SMIL, één bestand) en een ZIP met alle frames en losse letterstanden. Altijd `currentColor` (zwart als je het bestand los opent).
-- **Kleine variant** (`maat="klein"`, per letter `klein` in de JSON): **alleen in de header (de nav)**, waar de details van de grote (één blok ≈ 3 px) wegvallen. Overal elders, zoals de footer over de volle breedte, staat de grote. Rustiger vormen en één duidelijke ingreep per letter. Speelt één keer, bij laden en bij hover of focus, en eindigt in de eerste stand; hooguit 4,5 s (`KLEIN_MAX`). De stilstand van frame 1 is de wachttijd, zo lopen de letters na elkaar.
+- **Kleine variant** (`maat="klein"`, per letter `klein` in de JSON): **alleen in de header (de nav)**, waar de details van de grote (één blok ≈ 3 px) wegvallen. Overal elders, zoals de footer over de volle breedte, staat de grote. Rustiger vormen en één duidelijke ingreep per letter. Speelt één keer, bij laden en bij hover of focus, en eindigt in de eerste stand; hooguit 4,5 s (`KLEIN_MAX`; een versie uit Sanity die langer duurt, speelt evenredig sneller). Ligt de intro of een paginatransitie eroverheen, dan start hij pas op `interlude:idle`. De stilstand van frame 1 is de wachttijd, zo lopen de letters na elkaar.
 
 | Letter | Standen |
 |---|---|
@@ -100,7 +100,7 @@ Gebruik `--vorm-radius` en `--vorm-clip` op het vlak; geen eigen `border-radius`
 
 ### Formaten
 
-448, 280, 168, 112 en 84 px breed. **112 px en kleiner: altijd één kleur** (`mono`). De kleine variant (`maat="klein"`) alleen in de header. 84 px is de kleinste maat. In de header: 112 px, één kleur.
+448, 280, 168, 112 en 84 px breed. **112 px en kleiner: altijd één kleur** (`mono`). De kleine variant (`maat="klein"`) alleen in de header. 84 px is de kleinste maat. In de header: 112 × 16 px (`block-size: 1rem`), één kleur.
 
 ### Kleur
 

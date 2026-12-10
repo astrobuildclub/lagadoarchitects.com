@@ -270,7 +270,7 @@ export const siteSettings = defineType({
       group: 'woordmerk',
       fields: [
         defineField({ name: 'intro', title: 'Intro', type: 'reference', to: [{ type: 'woordmerk' }] }),
-        defineField({ name: 'header', title: 'Header', description: 'Staat stil: het eerste frame.', type: 'reference', to: [{ type: 'woordmerk' }] }),
+        defineField({ name: 'header', title: 'Header', description: 'Speelt één keer, bij laden en bij hover. Eindigt in het eerste frame.', type: 'reference', to: [{ type: 'woordmerk' }] }),
         defineField({ name: 'footer', title: 'Footer', type: 'reference', to: [{ type: 'woordmerk' }] }),
       ],
     }),
