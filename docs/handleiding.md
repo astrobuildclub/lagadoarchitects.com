@@ -129,6 +129,8 @@ Let op: robots en zoekmachines houden zich hier vrijwillig aan. De grote doen da
 
 ## Bezoekers bekijken in Umami
 
+De snelste blik heb je in de Studio zelf: het tabblad **Statistiek** bovenin toont de cijfers van Umami (bezoekers, pagina's, herkomst). Dat werkt zodra er bij Site-instellingen → Statistiek een **Umami-deellink** staat; die maak je in Umami bij de website (*Edit* → *Share URL* → aanzetten). Let op: iedereen met die link kan de cijfers zien, deel hem dus niet verder. Voor segmenten en de details van events ga je naar Umami zelf (knop *Open in Umami* of je eigen login). Blijft het tabblad leeg, dan houdt een adblocker Umami tegen: zet lagadoarchitects.com op de lijst met toegestane sites van je adblocker.
+
 Werk je met Umami (Site-instellingen → Statistiek), dan kun je in het Umami-dashboard **segmenten** gebruiken. Een segment is een vaste set filters: je ziet dezelfde grafieken als altijd, maar alleen voor die groep bezoekers. De zes hieronder staan al klaar (bij de website → *Segments*); kies er een bovenaan het dashboard. Een nieuw segment maak je op dezelfde plek met **+ Segment**.
 
 | Segment | Filter | Wat je ziet |
