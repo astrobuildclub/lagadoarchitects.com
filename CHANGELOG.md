@@ -8,7 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
-- Studio: tabblad *Statistiek* met de Umami-deelpagina in een iframe; de link staat in Site-instellingen → Statistiek → Umami-deellink (`src/lib/sanity/statistiek.tsx`). Houdt een adblocker Umami tegen, dan toont het tabblad uitleg en een link naar Umami
+- Studio: tabblad *Statistiek* met de Umami-deelpagina in een iframe; de link staat in Site-instellingen → Statistiek → Umami-deellink (`src/lib/sanity/statistiek/`, uit `_standards` via `add-statistiek.sh`). Houdt een adblocker Umami tegen, dan toont het tabblad uitleg en een link naar Umami
 - Woordmerk-editor: punt erbij (midden op de rand na het gekozen punt) en punt weg, in alle standen van de letter tegelijk zodat hij blijft morphen; ook met `+` en `Delete`
 - Woordmerk-editor: op een rasterpunt op de rand verschijnt bij hover een plusje; klik of sleep om daar een punt toe te voegen
 
