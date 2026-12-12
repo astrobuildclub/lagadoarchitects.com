@@ -13,6 +13,7 @@ import { resolve } from './src/lib/sanity/resolve';
 import { handleiding } from './src/lib/sanity/handleiding/handleiding';
 import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
 import site from './docs/handleiding.md?raw';
+import { statistiek } from './src/lib/sanity/statistiek';
 import { SINGLETONS, schemaTypes } from './schema';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'unque637';
@@ -69,6 +70,8 @@ export default defineConfig({
       resolve,
       previewUrl: { initial: previewOrigin, previewMode: { enable: '/api/preview', disable: '/api/preview/disable' } },
     }),
+    // Tabblad Statistiek: de Umami-deelpagina (link in Site-instellingen → Statistiek).
+    statistiek(),
     handleiding({ inhoud: [site, algemeen] }),
     nlNLLocale(),
   ],

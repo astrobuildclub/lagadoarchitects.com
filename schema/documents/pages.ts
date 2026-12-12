@@ -332,6 +332,15 @@ export const siteSettings = defineType({
           hidden: ({ parent }) => parent?.dienst !== 'umami',
         }),
         defineField({
+          name: 'umamiDeelUrl',
+          title: 'Umami-deellink',
+          description:
+            'Voor het tabblad Statistiek in de Studio. Umami → Settings → Websites → Edit → Share URL → aanzetten en de link hier plakken. Iedereen met deze link kan de cijfers zien (zonder in te loggen).',
+          type: 'url',
+          hidden: ({ parent }) => parent?.dienst !== 'umami',
+          validation: (r) => r.custom((v) => (!v || /\/share\//.test(v) ? true : 'Een deellink bevat /share/')),
+        }),
+        defineField({
           name: 'plausibleDomein',
           title: 'Plausible-domein',
           description: 'Zoals in Plausible ingesteld, bv. lagadoarchitects.com.',
