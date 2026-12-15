@@ -1,4 +1,4 @@
-// Strook van het dienstenblok (`[data-strook]`, weergave Beelden of Vormen): een carousel.
+// Strook van het dienstenblok (`[data-strook]`, weergave Fotostrook (`beelden`) of Vormen): een carousel.
 //
 // Hoe het werkt:
 // - Het venster scrolt horizontaal met CSS scroll-snap: swipen (touch, trackpad) werkt zonder JS.

@@ -86,7 +86,8 @@ const links = [...(block.linkNaarOverzicht ? [block.linkNaarOverzicht] : []), ..
   }
   document.addEventListener('astro:page-load', initMeer);
 
-  // Stagger-reveal: zodra de eerste kaart in beeld is, komen de zichtbare kaarten één voor één binnen (110 ms na
+  // Stagger-reveal: zodra een deel van de lijst in beeld is (niet alleen de eerste kaart: met een herstelde
+  // scrollpositie kom je soms halverwege binnen), komen de zichtbare kaarten één voor één binnen (110 ms na
   // elkaar, hooguit 9 stappen). De kaarten zijn al vanaf de eerste paint verborgen via CSS (alleen met JS en zonder
   // reduced motion); dit script zet de lijst op 'klaar'. Bij een paginawissel pas als het gordijn weg is
   // (interlude:idle), anders speelt de reveal onder de transitie.
@@ -106,7 +107,7 @@ const links = [...(block.linkNaarOverzicht ? [block.linkNaarOverzicht] : []), ..
         },
         { rootMargin: '0px 0px -10% 0px' },
       );
-      const start = () => io.observe(kaarten[0]);
+      const start = () => io.observe(lijst);
       const interlude = document.querySelector<HTMLElement>('[data-interlude]');
       if (interlude?.dataset.state && interlude.dataset.state !== 'idle') {
         document.addEventListener('interlude:idle', start, { once: true });

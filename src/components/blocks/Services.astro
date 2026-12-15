@@ -1,8 +1,10 @@
 ---
 // Diensten of principes, in drie weergaven:
-// - raster (zoals voorheen): tegels naast elkaar. Met `vormen: true` krijgt elke tegel om en om een van de drie
-//   projectvormen (styles/vorm.css) en een kleurvlak; de tekstkleur is per vlak gekozen op contrast (WCAG 1.4.3).
-// - beelden (Figma 537:2202): een strook kaarten met staand beeld, titel en tekst.
+// - raster (Figma 646:2004): diensten naast elkaar, elk met een vierkant beeld in een van de drie projectvormen
+//   (styles/vorm.css), titel en tekst. Hover (muis) of midden in beeld (touch) zet er een kleurvlak
+//   achter (scripts/diensten-raster.ts). Heeft geen enkel item een beeld, dan is het een gewoon tekstraster
+//   zonder vlak (de drie principes op /over).
+// - beelden (Fotostrook in de Studio, Figma 537:2202): een strook kaarten met staand beeld, titel en tekst.
 // - vormen (Figma 539:2357): een strook donkere vormen met titel en tekst over een groot achtergrondbeeld.
 // Een strook is een carousel: swipen, slepen met de muis (met een volgcursor) of de pijlen; kaarten buiten het
 // raster staan op 20% (scripts/strook.ts). `anker` maakt de sectie bereikbaar via bv. /over#diensten.
@@ -13,36 +15,59 @@ import { has, type BlockProps } from './scope';
 
 type Props = BlockProps<'services'>;
 const { block } = Astro.props;
-const VORMEN = ['recht', 'rond', 'schuin'] as const;
+// Figma 646:2004: per zes, zodat twee rijen van drie niet dezelfde kolommen herhalen.
+const RASTERVORMEN = ['schuin', 'recht', 'rond', 'rond', 'schuin', 'recht'] as const;
 // Figma 539:2357: schuin, rond, recht.
 const STROOKVORMEN = ['schuin', 'rond', 'recht'] as const;
-// Vlak en tekst per tegel, om en om (kleuren uit KLEUR_SWATCH, labels.ts).
+// Kleurvlak per dienst: zachte tinten van de filterkleuren. Geel komt uit Figma (646:2010, #f9df94), de rest
+// heeft dezelfde toon. De tekst erop is altijd donker, ook in het donkere thema (≥ 9:1, WCAG 1.4.3).
 const VLAKKEN = [
-  ['oklch(72% 0.18 52)', 'oklch(18% 0 0)'],
-  ['oklch(52% 0.2 262)', 'oklch(99% 0 0)'],
-  ['oklch(62% 0.15 150)', 'oklch(18% 0 0)'],
-  ['oklch(78% 0.13 350)', 'oklch(18% 0 0)'],
-  ['oklch(48% 0.2 300)', 'oklch(99% 0 0)'],
-  ['oklch(88% 0.17 95)', 'oklch(18% 0 0)'],
+  'oklch(84% 0.1 60)',
+  'oklch(90.8% 0.099 91)',
+  'oklch(86% 0.09 150)',
+  'oklch(86% 0.08 350)',
+  'oklch(83% 0.08 300)',
+  'oklch(84% 0.08 250)',
 ] as const;
 const strook = block.weergave !== 'raster';
+const metBeeld = !strook && block.items.some((item) => item.beeld?.src);
 const achtergrond = block.weergave === 'vormen' && block.achtergrond?.src ? block.achtergrond : undefined;
 const id = has(block.anker) ? block.anker : undefined;
 const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 {
-  block.items.length > 0 && !strook && (
-    <section class:list={['services popout', block.vormen && 'services--vormen']} id={id}>
+  block.items.length > 0 && !strook && !metBeeld && (
+    <section class="services services--tekst popout" id={id}>
       {has(block.kop) && <h2>{block.kop}</h2>}
       <ul role="list">
-        {block.items.map((item, i) => (
-          <li
-            data-vorm={block.vormen ? VORMEN[i % VORMEN.length] : undefined}
-            style={block.vormen ? `--tegel-vlak: ${VLAKKEN[i % VLAKKEN.length][0]}; --tegel-tekst: ${VLAKKEN[i % VLAKKEN.length][1]}` : undefined}
-          >
+        {block.items.map((item) => (
+          <li>
             <h3>{item.titel}</h3>
             {has(item.tekst) && <div class="prose"><RichText value={item.tekst} /></div>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  block.items.length > 0 && metBeeld && (
+    <section class="services services--raster feature" id={id}>
+      {has(block.kop) && <h2 class="services__kop">{block.kop}</h2>}
+      <ul role="list" class="services__raster">
+        {block.items.map((item, i) => (
+          <li class="services__dienst" style={`--dienst-vlak: ${VLAKKEN[i % VLAKKEN.length]}`} data-dienst>
+            {item.beeld?.src && (
+              <div class="services__vorm" data-vorm={RASTERVORMEN[i % RASTERVORMEN.length]}>
+                <Img src={item.beeld.src} alt={item.beeld.alt} sizes="(min-width: 60rem) 22rem, (min-width: 36rem) 42vw, 85vw" />
+              </div>
+            )}
+            <div class="services__tekst">
+              <h3>{item.titel}</h3>
+              {has(item.tekst) && <RichText value={item.tekst} />}
+            </div>
           </li>
         ))}
       </ul>
@@ -91,6 +116,7 @@ const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 <script>
+  import '../../scripts/diensten-raster';
   import '../../scripts/strook';
 </script>
 
@@ -98,41 +124,93 @@ const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
   .services {
     scroll-margin-block-start: var(--space-xl);
   }
-  ul {
+  /* Tekstraster: items zonder beeld. */
+  .services--tekst ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-l);
     margin-block-start: var(--space-m);
   }
-  h3 {
+  .services--tekst h3 {
     margin-block-end: var(--space-2xs);
   }
 
-  /* Tegels in vormen: vierkant vlak, tekst gecentreerd; rond wordt een cirkel. */
-  .services--vormen ul {
-    gap: var(--space-s);
-  }
-  .services--vormen li {
+  /* ── Raster met beelden (Figma 646:2004) ────────────────────────────────────
+     Elke dienst heeft altijd de binnenruimte van het vlak, zodat er bij hover niets verspringt. */
+  .services--raster {
     display: grid;
-    place-content: center;
-    aspect-ratio: 1;
+    gap: var(--space-l);
+  }
+  .services__raster {
+    display: grid;
+    grid-template-columns: repeat(var(--kolommen, 1), minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-m);
+  }
+  @media (min-width: 36rem) {
+    .services__raster {
+      --kolommen: 2;
+    }
+  }
+  @media (min-width: 60rem) {
+    .services__raster {
+      --kolommen: 3;
+    }
+  }
+  .services__dienst {
+    display: grid;
+    gap: var(--space-s);
     padding: var(--space-m);
-    background: var(--tegel-vlak);
-    color: var(--tegel-tekst);
-    text-align: center;
-    hyphens: auto;
+    border-radius: var(--space-s);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+  @media (hover: hover) {
+    .services__dienst:hover {
+      background: var(--dienst-vlak);
+      color: oklch(18% 0 0);
+    }
+  }
+  @media (hover: none) {
+    .services__dienst.is-open {
+      background: var(--dienst-vlak);
+      color: oklch(18% 0 0);
+    }
+  }
+  .services__vorm {
+    aspect-ratio: 1;
+    overflow: hidden;
     border-radius: var(--vorm-radius);
     clip-path: var(--vorm-clip);
   }
-  /* Schuin en rond snoepen ruimte van de zijkanten: daar extra binnenruimte. */
-  .services--vormen li[data-vorm='schuin'] {
-    padding-inline: calc(var(--space-m) + var(--vorm-schuin));
+  .services__vorm[data-vorm='recht'] {
+    --vorm-radius: var(--space-xs);
   }
-  .services--vormen li[data-vorm='rond'] {
-    padding-inline: var(--space-l);
+  .services__vorm[data-vorm='schuin'] {
+    --vorm-schuin: 20%;
   }
-  .services--vormen h3 {
-    font-size: var(--step-1);
+  .services__vorm :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .services--raster .services__tekst {
+    display: grid;
+    gap: var(--space-2xs);
+    font-size: var(--step-0);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+  .services--raster h3 {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .services--raster .services__tekst :global(p) {
+    margin: 0;
   }
 
   /* ── Strook (beelden en vormen) ─────────────────────────────────────────────
@@ -193,6 +271,7 @@ const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
   }
   .services__vlak {
     position: relative;
+    isolation: isolate; /* houdt het achtergrondbeeld (z-index -1) binnen dit vlak */
   }
   .services__venster {
     /* Links en rechts doorlopen tot de schermrand (vorige en volgende kaarten gedimd zichtbaar). De padding en
@@ -314,6 +393,7 @@ const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
   .services__vlak :global(.services__achtergrond) {
     position: absolute;
     inset: 0;
+    z-index: -1; /* anders valt het over de vormen zonder clip-path (rond en recht) */
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
@@ -335,6 +415,9 @@ const vensterId = `strook-${Math.random().toString(36).slice(2, 8)}`;
   }
   .services--vormen .services__item[data-vorm='schuin'] {
     padding-inline: calc(var(--space-l) + var(--vorm-schuin));
+  }
+  .services--vormen .services__item[data-vorm='rond'] {
+    padding-inline: var(--space-l);
   }
   .services--vormen .services__tekst {
     display: grid;
