@@ -7,14 +7,14 @@
 //   laatste). Home: elke seconde het volgende beeld. Bij pointerleave terug naar het hero-beeld.
 // - Touch (`hover: none`), home: één kaart tegelijk open (`.is-open`, de hoverstand: de foto zonder
 //   afdekvlak in de projectvorm), namelijk de kaart die het dichtst bij het midden van het scherm
-//   staat. Kandidaten zijn de kaarten in de middelste strook (IntersectionObserver, rootMargin -30%
-//   boven en onder); bij scrollen kiezen we opnieuw, hooguit één keer per frame. Scrol je eraf, dan
-//   gaat hij dicht en de volgende open. Geen tikstand: een tik opent gewoon het project.
+//   staat (midden-in-beeld.ts, gedeeld met de diensten). Geen tikstand: een tik opent gewoon het project.
 // - Touch, /projecten: elke kaart in de middelste strook staat open (kan er meer dan één zijn).
 // - Reduced motion op touch: niets bij scrollen. Op /projecten staat de hoverstand er direct; op de
 //   home blijft het afdekvlak staan.
 // - In de lijstweergave op /projecten gebeurt er niets; daar hangt het beeld aan de muis (hover-follow.ts).
 // - ClientRouter: start op astro:page-load, ruimt op bij astro:before-swap.
+import { volgMidden } from './midden-in-beeld';
+
 const hover = window.matchMedia('(hover: hover)');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 let teardown: (() => void) | undefined;
@@ -83,8 +83,6 @@ function init() {
   if (!cards.length) return;
   const ac = new AbortController();
   let observer: IntersectionObserver | undefined;
-  let homeObserver: IntersectionObserver | undefined;
-  let frame = 0;
 
   if (hover.matches) {
     cards.forEach((card) => initMuis(card, ac.signal));
@@ -101,50 +99,16 @@ function init() {
         );
         overig.forEach((card) => observer!.observe(card));
       }
-      if (home.length) {
-        const zichtbaar = new Set<Element>();
-        let actief: Element | undefined;
-        const kies = () => {
-          frame = 0;
-          const midden = window.innerHeight / 2;
-          let beste: Element | undefined;
-          let afstand = Infinity;
-          zichtbaar.forEach((card) => {
-            const { top, height } = card.getBoundingClientRect();
-            const d = Math.abs(top + height / 2 - midden);
-            if (d < afstand) [beste, afstand] = [card, d];
-          });
-          if (beste === actief) return;
-          actief?.classList.remove('is-open');
-          beste?.classList.add('is-open');
-          actief = beste;
-        };
-        const plan = () => {
-          if (!frame) frame = requestAnimationFrame(kies);
-        };
-        homeObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => (e.isIntersecting ? zichtbaar.add(e.target) : zichtbaar.delete(e.target)));
-            plan();
-          },
-          { rootMargin: '-30% 0px -30% 0px' },
-        );
-        home.forEach((card) => homeObserver!.observe(card));
-        window.addEventListener('scroll', plan, { passive: true, signal: ac.signal });
-      }
+      volgMidden(home, ac.signal);
     }
   }
 
   teardown = () => {
     ac.abort();
     observer?.disconnect();
-    homeObserver?.disconnect();
-    cancelAnimationFrame(frame);
     teardown = undefined;
   };
 }
 
 document.addEventListener('astro:page-load', init);
 document.addEventListener('astro:before-swap', () => teardown?.());
-
-export {};

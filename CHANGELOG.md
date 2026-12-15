@@ -13,13 +13,20 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Woordmerk-editor: op een rasterpunt op de rand verschijnt bij hover een plusje; klik of sleep om daar een punt toe te voegen
 
 ### Gewijzigd
+- Diensten, weergave *Raster* (Figma 646:2004): per dienst een vierkant beeld in een projectvorm met titel en tekst. Bij hover een kleurvlak achter de dienst, op touch bij de dienst (tablet: de rij) in het midden van het scherm (zelfde logica als de projectkaarten op de home, nu gedeeld in `src/scripts/midden-in-beeld.ts`). Zonder beelden blijft het een tekstraster
+- Diensten: weergave *Beelden* heet in de Studio nu *Fotostrook* (de waarde blijft `beelden`)
 - Header: de gekozen woordmerkversie (Site-instellingen → Woordmerk) speelt nu één keer, bij laden en bij hover of focus, in plaats van stil te staan; hooguit 4,5 s (WCAG 2.2.2). Na de intro of een paginatransitie start hij pas als de pagina zichtbaar is
 - Header: woordmerk iets groter (`1rem` hoog in plaats van `0.875rem`); de editor toont klein op dezelfde maat
 - Intro: het woordmerk staat (bijna) over de volle breedte, met de gutter eromheen (max. 80rem in plaats van 44rem)
 - Handleiding: nieuw deel *Bezoekers bekijken in Umami* met zes vaste segmenten (projecten, contact, contact genomen, Instagram, Google, mobiel); dubbele slotregel weg
 - Handleiding in de Studio bijgewerkt uit `_standards`: eigen icoon (los van `@sanity/icons`) en knoppen in de algemene tekst met Nederlandse én Engelse naam
 
+### Verwijderd
+- Diensten: veld *Tegels in de projectvormen* (`vormen`) en de gekleurde tegels zonder beeld. Oude waarde is op 15 december 2026 uit Sanity gehaald met `scripts/sanity/2026-12-15-diensten-raster.ts`
+
 ### Opgelost
+- Home: projectkaarten bleven onzichtbaar als je voorbij de eerste kaart binnenkwam (bv. herstelde scrollpositie); de reveal start nu zodra een deel van de lijst in beeld is
+- Diensten, weergave *Vormen*: het achtergrondbeeld viel over de ronde en rechte vormen heen
 - Umami telt alleen op lagadoarchitects.com (`data-domains`); bezoek aan staging, deploy previews en netlify.app vervuilt de cijfers niet meer
 - Telefoonlink in de hero bevatte de `0` uit `(0)` (`tel:+3106…`); nu `tel:+316…`
 - Preview in de Presentation tool gaf een 500 zodra een lijstitem (lidmaatschap, link, download, menu-item) of CTA nog geen label had. Labels zijn nu invulplekken; items zonder label worden overgeslagen.

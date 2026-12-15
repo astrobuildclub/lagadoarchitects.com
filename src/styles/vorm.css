@@ -1,5 +1,5 @@
 /*
- * De drie vormen uit het filter `vorm`, gedeeld door projectkaarten en dienstentegels.
+ * De drie vormen uit het filter `vorm`, gedeeld door projectkaarten en diensten.
  * Zet `data-vorm` op een element en gebruik --vorm-radius en --vorm-clip op het vlak:
  * recht = afgeronde hoeken, rond = cirkel of pil, schuin = parallellogram.
  */

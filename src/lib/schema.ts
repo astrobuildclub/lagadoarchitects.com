@@ -220,9 +220,7 @@ const servicesBlock = z.object({
   kop: text,
   /** Anker voor links, bv. `diensten` → /over#diensten. */
   anker: text,
-  /** Tegels in de kaartvormen (recht, rond, schuin om en om) en accentkleuren. */
-  vormen: z.boolean().default(false),
-  /** raster: tegels (zoals voorheen). beelden: strook met beeld per dienst. vormen: donkere vormen over `achtergrond`. */
+  /** raster: beeld in een projectvorm met tekst, kleurvlak bij hover. beelden: strook met beeld per dienst (Studio: Fotostrook). vormen: donkere vormen over `achtergrond`. */
   weergave: z.enum(['raster', 'beelden', 'vormen']).default('raster'),
   achtergrond: imageRef.optional(),
   items: z.array(z.object({ titel: z.string(), tekst: rich, beeld: imageRef.optional() })).default([]),

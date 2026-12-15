@@ -310,12 +310,20 @@ export const services = defineType({
       name: 'weergave',
       title: 'Weergave',
       description:
-        'Raster: tegels naast elkaar. Beelden: een strook met per dienst een beeld. Vormen: donkere vormen over een achtergrondbeeld. Beelden en vormen schuiven mee met het scrollen (desktop) of zijn te swipen (mobiel).',
+        'Raster: diensten naast elkaar met een beeld in een projectvorm en een kleurvlak bij hover (mobiel: in het midden van het scherm). Zonder beelden: alleen tekst. Fotostrook: een schuifbare strook met staande foto\'s. Vormen: een schuifbare strook met donkere vormen over een achtergrondbeeld.',
       type: 'string',
-      options: { list: opties(['raster', 'beelden', 'vormen']), layout: 'radio', direction: 'horizontal' },
+      options: {
+        // De waarde blijft `beelden`; alleen de naam in de Studio is Fotostrook.
+        list: [
+          { title: 'Raster', value: 'raster' },
+          { title: 'Fotostrook', value: 'beelden' },
+          { title: 'Vormen', value: 'vormen' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
       initialValue: 'raster',
     }),
-    defineField({ name: 'vormen', title: 'Tegels in de projectvormen', type: 'boolean', initialValue: false, hidden: ({ parent }) => (parent?.weergave ?? 'raster') !== 'raster' }),
     defineField({
       name: 'achtergrond',
       title: 'Achtergrondbeeld',
@@ -334,7 +342,7 @@ export const services = defineType({
           fields: [
             defineField({ name: 'titel', title: 'Titel', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'tekst', title: 'Tekst', type: 'richText' }),
-            defineField({ name: 'beeld', title: 'Beeld', description: 'Voor de weergave Beelden (staand, 3:4).', type: 'beeld' }),
+            defineField({ name: 'beeld', title: 'Beeld', description: 'Voor de weergaven Raster (vierkant bijgesneden) en Fotostrook (staand, 3:4). Zet het focuspunt goed.', type: 'beeld' }),
           ],
           preview: { select: { title: 'titel', media: 'beeld' } },
         }),

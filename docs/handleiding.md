@@ -88,13 +88,21 @@ Projectverhalen, de home en pagina's als *Over* bestaan uit bouwstenen. Met **+ 
 | **Kleurpalet** | De kleuren van het project (uit *Beeld & weergave*) |
 | **Projecten** | Een raster met projecten: alle, uitgelicht, een vaste selectie of een filter |
 | **Team** | Teamleden met foto |
-| **Diensten** | Wat LAGADO doet |
+| **Diensten** | Wat LAGADO doet, in drie weergaven (zie hieronder) |
 | **Pers of awards** | Lijst met publicaties of prijzen |
 | **Logo's** | Logo's van opdrachtgevers of partners |
 | **Downloads** | Bestanden om te downloaden |
 | **Afsluitende actie** | Afsluiter met een knop (bv. naar Contact) |
 | **Links** | Grote tekstlinks naar andere pagina's, bv. Projecten en Contact onderaan Over |
 | **Contactgegevens** | De gegevens uit *Contact*, in kolommen naast elkaar of onder elkaar (*Indeling*) |
+
+### Diensten
+
+- **Raster**: de diensten naast elkaar, elk met een beeld in een van de drie projectvormen. Met de muis erop krijgt een dienst een kleurvlak; op mobiel de dienst in het midden van het scherm (op een tablet de hele rij). Vormen en kleuren volgen vanzelf de volgorde. Heeft geen enkele dienst een beeld, dan toont het blok alleen tekst.
+- **Fotostrook**: een strook met staande foto's om door te schuiven.
+- **Vormen**: een strook met donkere vormen over een groot achtergrondbeeld.
+
+In het raster wordt een beeld vierkant bijgesneden, in de fotostrook staand (3:4). Zet het focuspunt op wat altijd in beeld moet blijven.
 
 ### Video
 
