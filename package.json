@@ -30,7 +30,7 @@
     "@sanity/preview-url-secret": "^4.1.5",
     "@sanity/visual-editing": "^6.2.0",
     "@tabler/icons": "^3.51.0",
-    "astro": "^7.3.6",
+    "astro": "^7.5.2",
     "astro-portabletext": "^1.0.1",
     "groq": "^6.22.0",
     "gsap": "^3.15.0",
