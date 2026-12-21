@@ -1,5 +1,5 @@
 ---
-// Kopbalk (Figma 462:9082): kinetisch woordmerk (brand/Wordmark, zwart-wit) met "architects" links; rechts de menulinks als tekst in even
+// Kopbalk (Figma 462:9082): kinetisch woordmerk (brand/Wordmark, zwart-wit) links; rechts de menulinks als tekst in even
 // brede kolommen en de themaknop ernaast. Mobiel (Figma 462:9091, 462:9522): "menu" en de themaknop;
 // "menu" opent een overlay over het hele scherm met de links onder elkaar en onderin adres en
 // bedrijfsgegevens, en wordt dan "sluit". Zonder JS staan de links gewoon in de balk.
@@ -25,7 +25,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <a class="site-header__logo" href="/">
       {/* Gekozen versie (Site-instellingen → Woordmerk). maat="klein": speelt één keer, bij laden en bij hover of focus. */}
       <Wordmark versie={maakVersie(settings.woordmerk.header)} mono maat="klein" decoratief class="site-header__wordmark" />
-      <span class="site-header__toevoeging" aria-hidden="true">architects</span>
       <span class="visually-hidden">{settings.siteNaam}</span>
     </a>
     <div class="site-header__rechts">
@@ -161,8 +160,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 <style>
   /* Balk in de paginakleuren; links en knoppen op step-0, medium. */
   .site-header {
-    /* Hoogte van de balk op mobiel: padding s + regel; de overlay begint eronder. */
-    --header-hoogte: calc(2 * var(--space-s) + 1.25rem);
+    --logo-hoogte: 1.5rem;
+    /* Hoogte van de balk op mobiel: padding s + woordmerk; de overlay begint eronder. */
+    --header-hoogte: calc(2 * var(--space-s) + var(--logo-hoogte));
     /* Plakt bovenaan. Wegschuiven met `translate`, niet met `transform`: die zet de paginatransitie (GSAP). */
     position: sticky;
     inset-block-start: 0;
@@ -196,9 +196,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .site-header__logo {
     display: inline-flex;
     flex: 1 1 0;
-    align-items: baseline;
-    gap: 0.25rem;
-    font-weight: 400;
     text-decoration: none;
   }
   /* Woordmerk (mono) volgt de tekstkleur van de header in plaats van --color-fg. */
@@ -207,12 +204,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   }
   .site-header__logo :global(.site-header__wordmark) {
     /* Kinetisch woordmerk, zwart-wit. Hoogte bepaalt de maat; breedte volgt de viewBox (70 × 10). */
-    block-size: 1rem;
+    block-size: var(--logo-hoogte);
     inline-size: auto;
     aspect-ratio: 7;
-  }
-  .site-header__toevoeging {
-    font-size: var(--step--1);
   }
   .site-header__rechts {
     display: flex;
