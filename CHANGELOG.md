@@ -7,6 +7,11 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+## [2026-12-21]
+
+### Onderhoud
+- Netlify: de `ignore`-regel vergelijkt nu ook met de vorige commit (`HEAD^`), zodat een release naar `main` niet wordt overgeslagen als de preview dezelfde inhoud had (`_standards/DEPLOY.md`)
+
 ### Toegevoegd
 - Footer: tagline groot onder het woordmerk, in te vullen via Site-instellingen → Footer → Tagline (leeg = niet tonen)
 - Studio: tabblad *Statistiek* met de Umami-deelpagina in een iframe; de link staat in Site-instellingen → Statistiek → Umami-deellink (`src/lib/sanity/statistiek/`, uit `_standards` via `add-statistiek.sh`). Houdt een adblocker Umami tegen, dan toont het tabblad uitleg en een link naar Umami
