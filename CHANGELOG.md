@@ -8,15 +8,17 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
+- Footer: tagline groot onder het woordmerk, in te vullen via Site-instellingen → Footer → Tagline (leeg = niet tonen)
 - Studio: tabblad *Statistiek* met de Umami-deelpagina in een iframe; de link staat in Site-instellingen → Statistiek → Umami-deellink (`src/lib/sanity/statistiek/`, uit `_standards` via `add-statistiek.sh`). Houdt een adblocker Umami tegen, dan toont het tabblad uitleg en een link naar Umami
 - Woordmerk-editor: punt erbij (midden op de rand na het gekozen punt) en punt weg, in alle standen van de letter tegelijk zodat hij blijft morphen; ook met `+` en `Delete`
 - Woordmerk-editor: op een rasterpunt op de rand verschijnt bij hover een plusje; klik of sleep om daar een punt toe te voegen
 
 ### Gewijzigd
+- Footer: interlinie van de kolommen ruimer (1,33 in plaats van 1,125)
 - Diensten, weergave *Raster* (Figma 646:2004): per dienst een vierkant beeld in een projectvorm met titel en tekst. Bij hover een kleurvlak achter de dienst, op touch bij de dienst (tablet: de rij) in het midden van het scherm (zelfde logica als de projectkaarten op de home, nu gedeeld in `src/scripts/midden-in-beeld.ts`). Zonder beelden blijft het een tekstraster
 - Diensten: weergave *Beelden* heet in de Studio nu *Fotostrook* (de waarde blijft `beelden`)
 - Header: de gekozen woordmerkversie (Site-instellingen → Woordmerk) speelt nu één keer, bij laden en bij hover of focus, in plaats van stil te staan; hooguit 4,5 s (WCAG 2.2.2). Na de intro of een paginatransitie start hij pas als de pagina zichtbaar is
-- Header: woordmerk iets groter (`1rem` hoog in plaats van `0.875rem`); de editor toont klein op dezelfde maat
+- Header: woordmerk groter (`1.5rem` hoog in plaats van `0.875rem`) en zonder "architects" erachter; de editor toont klein op dezelfde maat
 - Intro: het woordmerk staat (bijna) over de volle breedte, met de gutter eromheen (max. 80rem in plaats van 44rem)
 - Handleiding: nieuw deel *Bezoekers bekijken in Umami* met zes vaste segmenten (projecten, contact, contact genomen, Instagram, Google, mobiel); dubbele slotregel weg
 - Handleiding in de Studio bijgewerkt uit `_standards`: eigen icoon (los van `@sanity/icons`) en knoppen in de algemene tekst met Nederlandse én Engelse naam
