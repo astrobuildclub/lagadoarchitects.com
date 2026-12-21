@@ -237,6 +237,12 @@ export const siteSettings = defineType({
       group: 'footer',
       fields: [
         defineField({
+          name: 'tagline',
+          title: 'Tagline',
+          description: 'Eén zin, groot onder het logo in de footer. Leeg = niet tonen.',
+          type: 'string',
+        }),
+        defineField({
           name: 'kolommen',
           title: 'Kolommen',
           description:

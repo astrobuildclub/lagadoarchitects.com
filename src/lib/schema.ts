@@ -304,8 +304,8 @@ export const settingsSchema = z.object({
   taal: z.string().default('nl'),
   url: z.url(),
   navigatie: z.array(link).min(1).max(5),
-  /** Vier kolommen onder het logo (de eerste twee breed). Een link naar #cookies is de knop Cookie-instellingen. */
-  footer: z.object({ kolommen: z.array(z.object({ tekst: richText.default([]) })).max(4).default([]) }).default({ kolommen: [] }),
+  /** Tagline groot onder het logo (leeg = niet tonen), daaronder vier kolommen (de eerste twee breed). Een link naar #cookies is de knop Cookie-instellingen. */
+  footer: z.object({ tagline: text, kolommen: z.array(z.object({ tekst: richText.default([]) })).max(4).default([]) }).default({ kolommen: [] }),
   seo: z.object({
     titelPatroon: z.string().default('%s'),
     beschrijving: text,

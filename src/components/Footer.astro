@@ -1,7 +1,7 @@
 ---
 // Footer: vier kolommen uit de
 // site-instellingen in Sanity (Footer → Kolommen). De eerste is twee keer zo breed (herkomst van de naam).
-// Bovenaan het kinetische woordmerk over de volle breedte (zwart-wit), daaronder de kolommen.
+// Bovenaan het kinetische woordmerk over de volle breedte (zwart-wit), dan de tagline groot (Footer → Tagline) en de kolommen.
 // Een link naar #cookies wordt de knop Cookie-instellingen (richtext/Link.astro).
 import Wordmark from './brand/Wordmark.astro';
 import { maakVersie } from '../lib/brand/wordmark';
@@ -14,11 +14,26 @@ interface Props {
 }
 const { settings } = Astro.props;
 const kolommen = settings.footer.kolommen.filter((k) => heeftTekst(k.tekst));
+const tagline = settings.footer.tagline?.trim();
 ---
 
 <footer class="site-footer">
   <div class="wrapper wrapper--full site-footer__inner">
     <Wordmark mono versie={maakVersie(settings.woordmerk.footer)} class="site-footer__wordmark" label={settings.siteNaam} />
+    {
+      tagline && (
+        <p class="site-footer__tagline" data-words-in>
+          {tagline.split(/\s+/).map((woord, i) => (
+            <>
+              {i > 0 && ' '}
+              <span class="w">
+                <span class="w__i">{woord}</span>
+              </span>
+            </>
+          ))}
+        </p>
+      )
+    }
     <div class="site-footer__grid">
       {
         kolommen.map((k, i) => (
@@ -56,9 +71,17 @@ const kolommen = settings.footer.kolommen.filter((k) => heeftTekst(k.tekst));
   .site-footer :global(.site-footer__wordmark) {
     inline-size: 100%;
   }
+  /* Dichter op het woordmerk: --space-m in plaats van de grid-gap (--space-2xl). */
+  .site-footer__tagline {
+    margin: calc(var(--space-m) - var(--space-2xl)) 0 0;
+    font-size: var(--step-2);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
   .site-footer__grid {
     display: grid;
     gap: var(--space-m);
+    line-height: 1.33;
   }
   @media (min-width: 48rem) {
     .site-footer__grid {
@@ -78,7 +101,7 @@ const kolommen = settings.footer.kolommen.filter((k) => heeftTekst(k.tekst));
     max-inline-size: 60ch;
   }
   .site-footer__kolom :global(p + p) {
-    margin-block-start: 1.125em;
+    margin-block-start: 1.33em;
   }
   .site-footer :global(a) {
     text-decoration: none;
