@@ -3,35 +3,39 @@
 
 title: Winkel Witte de With
 tagline: Een compacte retailfit-out met gelaagde vitrines.
+vraag: ""
 intro: |
   TODO: korte intro. Placeholder voor het homepage-raster.
 
-type: binnenkant
-programma: winkel
-functie: Retail
-oppervlakte: 55
+type: de-hort-op
+vorm: [recht]
+kleuren: [zwart]
+status: opgetekend
+schaal: kamer
+materialen: [metaal, glas]
+opgave: [interieur]
+prijsklasse: null
+
 locatie: { plaats: Rotterdam, wijk: Cool }
-status: concept
-jaarOpdracht: 2025
+omvang: 55
 opdrachtgeverType: zakelijk
 opdrachtgever: ""
-
-stijl: serieus
-themas: [gelaagdheid]
-doelgroep: []
-prijsklasse: null
+bouwteam: []
+fotografie: []
+jaarOpdracht: 2025
+jaarOplevering: 0
+programma: winkel
 
 accentkleur: ""
 kleurpalet: []
 
 hero: { src: 01.jpg, alt: "" }
-featured: true
-homepageGrootte: s
+featured: false
+homepageGrootte: klein
 volgorde: 6
 gerelateerd: []
 
 credits: []
-fotografie: []
 pers: []
 awards: []
 pressKit: ""

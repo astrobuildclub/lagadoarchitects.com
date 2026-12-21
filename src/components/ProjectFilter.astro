@@ -2,9 +2,18 @@
 // Filters voor /projecten. Progressive enhancement: zonder JS staat alles zichtbaar en zijn
 // de filters verborgen. Met JS: kaarten krijgen `hidden`, keuze staat in de querystring
 // (deelbaar, werkt met terug-knop), aantal resultaten wordt voorgelezen.
-// Binnen één groep = OF, tussen groepen = EN.
-import { label } from '../lib/labels';
-import type { Project } from '../lib/schema';
+// Binnen één groep = OF, tussen groepen = EN. Elke optie toont hoeveel projecten je
+// overhoudt als je hem aanzet; bij 0 is hij uitgeschakeld, dus je komt nooit op niets uit.
+//
+// Opbouw: elke groep een kolom, label (mono, klein) erboven, opties eronder als kale
+// tekst (actief = onderstreept). Volgorde volgens Victor (teksten_v4): Vorm, Kleur
+// (swatches) en Verras me (dobbelsteen) direct zichtbaar; Bestemming, Schaal, Gebouwd en
+// Opgave onder "Verfijn tot op de millimeter". Daaronder één actieregel: die uitklap en
+// Wis filters (alleen als er iets aan staat). Materiaal staat nog in het factsheet, niet als
+// filter. Aantal projecten en Raster / Lijst staan op één regel boven de lijst.
+// Mobiel (< 40rem): de rijen staan in een overlay achter de knop "Filters", alle rijen open.
+import { KLEUR_SWATCH, label } from '../lib/labels';
+import { KLEUR, OPGAVE, SCHAAL, STATUS, TYPE, VORM, type Project } from '../lib/schema';
 
 interface Props {
   projects: Project[];
@@ -13,52 +22,164 @@ interface Props {
 }
 const { projects, toonPrijs, target } = Astro.props;
 
-const groups: { key: string; legend: string; values: string[] }[] = [
-  { key: 'type', legend: 'Binnen / buiten', values: projects.map((p) => p.type) },
-  { key: 'programma', legend: 'Programma', values: projects.map((p) => p.programma) },
-  { key: 'status', legend: 'Status', values: projects.map((p) => p.status) },
-  { key: 'stijl', legend: 'Stijl', values: projects.flatMap((p) => (p.stijl ? [p.stijl] : [])) },
-  { key: 'themas', legend: 'Thema', values: projects.flatMap((p) => p.themas) },
-  { key: 'doelgroep', legend: 'Doelgroep', values: projects.flatMap((p) => p.doelgroep) },
-  ...(toonPrijs ? [{ key: 'prijsklasse', legend: 'Prijsklasse', values: projects.flatMap((p) => (p.prijsklasse ? [p.prijsklasse] : [])) }] : []),
-]
-  .map((g) => ({ ...g, values: [...new Set(g.values)].sort() }))
-  // Een filter met één waarde filtert niets.
-  .filter((g) => g.values.length > 1);
+interface Group {
+  key: string;
+  legend: string;
+  values: string[];
+}
+
+/** Alleen waarden die in de projecten voorkomen, in de volgorde van de waardenlijst. */
+const group = (key: string, legend: string, order: readonly string[], used: string[]): Group => ({
+  key,
+  legend,
+  values: order.filter((v) => used.includes(v)),
+});
+
+const main = [
+  group('vorm', 'Vorm', VORM, projects.flatMap((p) => p.vorm)),
+  group('kleuren', 'Kleur', KLEUR, projects.flatMap((p) => p.kleuren)),
+];
+const extra = [
+  group('type', 'Bestemming', TYPE, projects.map((p) => p.type)),
+  group('schaal', 'Schaal', SCHAAL, projects.flatMap((p) => (p.schaal ? [p.schaal] : []))),
+  group('status', 'Gebouwd', STATUS, projects.map((p) => p.status)),
+  group('opgave', 'Opgave', OPGAVE, projects.flatMap((p) => p.opgave)),
+  ...(toonPrijs
+    ? [group('prijsklasse', 'Prijsklasse', ['laag', 'midden', 'hoog'], projects.flatMap((p) => (p.prijsklasse ? [p.prijsklasse] : [])))]
+    : []),
+];
+// Een filter met één waarde filtert niets.
+const useful = (g: Group) => g.values.length > 1;
+const mainGroups = main.filter(useful);
+const extraGroups = extra.filter(useful);
+const hasFilters = mainGroups.length + extraGroups.length > 0;
 ---
 
 <form class="project-filter" data-project-filter data-target={target} hidden aria-label="Projecten filteren">
   {
-    groups.length > 0 ? (
-      groups.map((g) => (
-        <fieldset>
-          <legend>{g.legend}</legend>
-          {g.values.map((v) => (
-            <label>
-              <input type="checkbox" name={g.key} value={v} />
-              {label(v)}
-            </label>
-          ))}
-        </fieldset>
-      ))
+    hasFilters ? (
+      <dialog class="project-filter__panel" aria-labelledby="project-filter-titel" data-panel>
+        <div class="project-filter__head">
+          <h2 id="project-filter-titel">Filters</h2>
+          <button type="button" class="project-filter__close" aria-label="Filters sluiten" data-close>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+              <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+          </button>
+        </div>
+        <div class="project-filter__body" style={`--groepen: ${mainGroups.length + extraGroups.length}`}>
+          {[mainGroups, extraGroups].map(
+            (groups, i) =>
+              groups.length > 0 && (
+                <div class:list={['project-filter__groups', i === 1 && 'project-filter__extra']} id={i === 1 ? 'filter-extra' : undefined} data-extra={i === 1 ? '' : undefined}>
+                  {groups.map((g) => (
+                    <div class={`project-filter__group project-filter__group--${g.key}`} role="group" aria-labelledby={`filter-${g.key}`}>
+                      <span class="project-filter__label" id={`filter-${g.key}`}>
+                        {g.legend}
+                      </span>
+                      <div class="options">
+                        {g.values.map((v) => (
+                          <label class:list={['option', g.key === 'kleuren' && 'option--kleur']} title={g.key === 'kleuren' ? label(v) : undefined}>
+                            <input type="checkbox" name={g.key} value={v} />
+                            {g.key === 'kleuren' && <span class="swatch" style={`--swatch: ${KLEUR_SWATCH[v]}`} aria-hidden="true" />}
+                            <span class:list={['option__label', g.key === 'kleuren' && 'visually-hidden']}>{label(v)}</span>{' '}
+                            <span class:list={['option__n', g.key === 'kleuren' && 'visually-hidden']} data-n />
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ),
+          )}
+        </div>
+        <div class="project-filter__foot">
+          <button type="button" class="button project-filter__show" data-close data-show-count>Toon projecten</button>
+          <button type="button" class="action verras-knop project-filter__verras-overlay" data-random disabled>
+            <svg class="verras-knop__icoon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8.5 14a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M12 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M8.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3" />
+              <path fill-rule="evenodd" d="M18.75 3A2.25 2.25 0 0 1 21 5.25v13.5A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V5.25A2.25 2.25 0 0 1 5.25 3zM5.25 4.5a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75V5.25a.75.75 0 0 0-.75-.75z" clip-rule="evenodd" />
+            </svg>
+            Verras me
+          </button>
+        </div>
+      </dialog>
     ) : (
       <p class="muted">Filters verschijnen zodra er meer projecten zijn.</p>
     )
   }
-  <div class="project-filter__footer">
-    <p aria-live="polite" data-count></p>
-    <button type="reset" class="button">Wis filters</button>
+  <div class="project-filter__bar">
+    {
+      hasFilters && (
+        <button type="button" class="action project-filter__open" aria-haspopup="dialog" data-open>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+            <path d="M2 4h12M4 8h8M6 12h4" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+          Filters <span class="n" data-active-count />
+        </button>
+      )
+    }
+    {
+      extraGroups.length > 0 && (
+        <button type="button" class="action project-filter__more" aria-expanded="false" aria-controls="filter-extra" data-more>
+          Verfijn tot op de millimeter
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12">
+            <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+        </button>
+      )
+    }
+    <button type="reset" class="action" data-reset hidden>Wis filters</button>
+    {hasFilters && (
+      <button type="button" class="action verras-knop project-filter__verras" data-random disabled>
+        <svg class="verras-knop__icoon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M8.5 14a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M12 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M8.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3" />
+          <path fill-rule="evenodd" d="M18.75 3A2.25 2.25 0 0 1 21 5.25v13.5A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V5.25A2.25 2.25 0 0 1 5.25 3zM5.25 4.5a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75V5.25a.75.75 0 0 0-.75-.75z" clip-rule="evenodd" />
+        </svg>
+        Verras me
+      </button>
+    )}
   </div>
 </form>
 
 <script>
+  import '../scripts/verras-dobbelsteen';
+</script>
+
+<script>
+  // Document-listeners (overlay, breakpoint, transitie) per pagina opnieuw koppelen, oude opruimen.
+  let controller: AbortController | undefined;
+
   function initFilter() {
+    controller?.abort();
     const form = document.querySelector<HTMLFormElement>('[data-project-filter]');
     if (!form) return;
+    controller = new AbortController();
+    const { signal } = controller;
     const list = document.getElementById(form.dataset.target!)!;
     const cards = [...list.querySelectorAll<HTMLElement>('.project-card')];
-    const count = form.querySelector('[data-count]')!;
+    // Aantal staat boven de lijst (projecten/index.astro); verras-knoppen in de actieregel en de overlay.
+    const count = document.querySelector(`[data-count="${form.dataset.target}"]`);
+    const extra = form.querySelector<HTMLElement>('[data-extra]');
+    const moreButton = form.querySelector<HTMLButtonElement>('[data-more]');
+    const resetButton = form.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const panel = form.querySelector<HTMLDialogElement>('[data-panel]');
+    const activeCount = form.querySelector('[data-active-count]');
+    const showCount = form.querySelector('[data-show-count]');
+    const inputs = [...form.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
     form.hidden = false;
+
+    const own = (card: HTMLElement, key: string) => (card.dataset[key] ?? '').split(' ').filter(Boolean);
+    const matches = (card: HTMLElement, active: Map<string, string[]>, skip?: string) =>
+      [...active].every(([key, values]) => key === skip || values.some((v) => own(card, key).includes(v)));
+
+    // "Verfijn": extra rijen tonen of verbergen (op mobiel staan ze in de overlay altijd open).
+    const setMore = (open: boolean) => {
+      if (!extra || !moreButton) return;
+      extra.classList.toggle('is-open', open);
+      moreButton.setAttribute('aria-expanded', String(open));
+    };
+    moreButton?.addEventListener('click', () => setMore(moreButton.getAttribute('aria-expanded') !== 'true'));
 
     const apply = (updateUrl: boolean) => {
       const data = new FormData(form);
@@ -67,14 +188,32 @@ const groups: { key: string; legend: string; values: string[] }[] = [
 
       let visible = 0;
       for (const card of cards) {
-        const match = [...active].every(([key, values]) => {
-          const own = (card.dataset[key] ?? '').split(' ');
-          return values.some((v) => own.includes(v));
-        });
+        const match = matches(card, active);
         card.hidden = !match;
         if (match) visible++;
       }
-      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projecten'}`;
+      const projecten = `${visible} ${visible === 1 ? 'project' : 'projecten'}`;
+      if (count) count.textContent = projecten;
+      if (showCount) showCount.textContent = `Toon ${projecten}`;
+      const n = inputs.filter((i) => i.checked).length;
+      if (activeCount) activeCount.textContent = n ? String(n) : '';
+      resetButton.hidden = n === 0;
+
+      // Facetten: per optie het aantal projecten dat aan alle andere groepen voldoet én deze
+      // waarde heeft. 0 = uitgeschakeld. Aangevinkte opties blijven altijd bedienbaar, zodat
+      // je ze (ook vanuit een oude URL) kunt uitzetten.
+      for (const input of inputs) {
+        const hits = cards.filter((card) => matches(card, active, input.name) && own(card, input.name).includes(input.value)).length;
+        input.disabled = !input.checked && hits === 0;
+        const option = input.parentElement!;
+        const badge = option.querySelector('[data-n]');
+        if (badge) badge.textContent = String(hits);
+        // Kleuren hebben geen zichtbaar label: naam en aantal in de tooltip.
+        if (option.title) option.title = `${option.querySelector('.option__label')!.textContent} (${hits})`;
+      }
+
+      // "Verfijn" open houden zolang daar iets aan staat.
+      if (extra?.querySelector('input:checked')) setMore(true);
 
       if (updateUrl) {
         const params = new URLSearchParams(data as unknown as Record<string, string>);
@@ -82,15 +221,92 @@ const groups: { key: string; legend: string; values: string[] }[] = [
       }
     };
 
+    // Verras me: kies een willekeurig project en zet 1–3 van zijn eigen filterwaarden aan.
+    // Zo levert de combinatie altijd minstens één project op. Niet twee keer dezelfde combi.
+    const groups = [...new Set(inputs.map((i) => i.name))];
+    let previous = '';
+    const random = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
+    const surprise = () => {
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const card = random(cards);
+        const options = groups
+          .map((key) => ({ key, values: own(card, key).filter((v) => inputs.some((i) => i.name === key && i.value === v)) }))
+          .filter((o) => o.values.length);
+        if (!options.length) continue;
+        const picked = options.sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * Math.min(3, options.length)));
+        const choice = picked.map((o) => [o.key, random(o.values)] as const);
+        const signature = choice.map((c) => c.join('=')).sort().join('&');
+        if (signature === previous && attempt < 19) continue;
+        previous = signature;
+        inputs.forEach((i) => (i.checked = choice.some(([k, v]) => i.name === k && i.value === v)));
+        apply(true);
+        return;
+      }
+    };
+
+    // Paneel: op mobiel een modale overlay achter de knop "Filters", op desktop gewoon in
+    // de pagina. Desktop opent via het attribuut (niet show()), zodat de focus niet verspringt.
+    if (panel) {
+      const mobile = matchMedia('(width < 40rem)');
+      const setMode = () => {
+        if (panel.open) panel.close();
+        if (!mobile.matches) panel.setAttribute('open', '');
+      };
+      mobile.addEventListener('change', setMode, { signal });
+      setMode();
+      form.querySelector('[data-open]')?.addEventListener('click', () => panel.showModal());
+      form.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => panel.close()));
+      // Escape mag het paneel op desktop niet laten verdwijnen.
+      panel.addEventListener('cancel', (e) => {
+        if (!panel.matches(':modal')) e.preventDefault();
+      });
+      // Een modale <dialog> ligt boven de transitielaag: dicht vóór de pagina wordt bedekt.
+      document.addEventListener(
+        'interlude:leave',
+        () => {
+          if (panel.matches(':modal')) panel.close();
+        },
+        { signal },
+      );
+    }
+
+    // Weergave: raster of lijst. Zet `data-view` op de lijst; de keuze blijft per bezoeker
+    // bewaard (localStorage, mag ontbreken of falen: dan raster).
+    // De knoppen staan boven de lijst (wat/index.astro), naast het aantal; zonder JS verborgen.
+    const viewGroup = document.querySelector<HTMLElement>(`[data-view-for="${form.dataset.target}"]`);
+    if (viewGroup) viewGroup.hidden = false;
+    const viewButtons = [...(viewGroup?.querySelectorAll<HTMLButtonElement>('button[data-view]') ?? [])];
+    const setView = (view: string) => {
+      list.dataset.view = view;
+      viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    };
+    let savedView = 'raster';
+    try {
+      savedView = localStorage.getItem('wat-weergave') === 'lijst' ? 'lijst' : 'raster';
+    } catch {}
+    setView(savedView);
+    viewButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        setView(b.dataset.view!);
+        try {
+          localStorage.setItem('wat-weergave', b.dataset.view!);
+        } catch {}
+      }),
+    );
+
     // Startwaarden uit de URL
     const params = new URLSearchParams(location.search);
-    form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((input) => {
+    inputs.forEach((input) => {
       input.checked = params.getAll(input.name).includes(input.value);
     });
 
     form.addEventListener('change', () => apply(true));
     form.addEventListener('reset', () => setTimeout(() => apply(true)));
     form.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLButtonElement>('[data-random]').forEach((b) => {
+      b.disabled = !cards.length;
+      b.addEventListener('click', surprise, { signal });
+    });
     apply(false);
   }
 
@@ -99,38 +315,366 @@ const groups: { key: string; legend: string; values: string[] }[] = [
 
 <style>
   .project-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s) var(--space-l);
-    padding-block: var(--space-s);
-    border-block: var(--border-width) solid var(--color-line);
+    display: grid;
     font-size: var(--step--1);
+    border-block-start: var(--border-width) solid var(--color-line);
   }
   .project-filter[hidden] {
     display: none;
   }
-  fieldset {
-    border: 0;
+
+  /* Kolommen: elke groep een kolom met het label (mono, klein, gedempt) erboven en de
+     opties onder elkaar. Beide groepcontainers zijn `display: contents`, zodat ook de
+     groepen onder "Verfijn" in hetzelfde raster doorlopen. Kleur beslaat twee
+     kolommen met de opties in twee rijtjes, anders wordt hij veel langer dan de rest. */
+  .project-filter__body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--space-s) var(--space-m);
+    padding-block: var(--space-s);
+  }
+  .project-filter__groups {
+    display: contents;
+  }
+  .project-filter__extra:not(.is-open) {
+    display: none;
+  }
+  .project-filter__label {
+    display: block;
+    margin-block-end: var(--space-3xs);
+    font-family: var(--font-mono);
+    /* --step--2 (±10–11px): --step--3 (±8px) is in gedempt grijs niet goed leesbaar. */
+    font-size: var(--step--2);
+    color: var(--color-muted);
+  }
+
+  /* Opties en acties: kale tekst, actief = onderstreept. De checkbox blijft in de
+     toegankelijkheidsboom (visueel weg); focus, aan en uitgeschakeld via :has(). */
+  .options {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  /* Verras me: een echte knop met dobbelsteen. Rechts in de actieregel, in de overlay
+     onder "Toon projecten". Bij hover speelt de dobbelsteen een Lottie-animatie af. */
+  .verras-knop {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
     padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .verras-knop:enabled:hover {
+    text-decoration-color: var(--color-line);
+  }
+  .verras-knop:disabled {
+    color: var(--color-muted);
+    cursor: default;
+  }
+  .verras-knop__icoon {
+    flex: none;
+  }
+  /* Lottie-versie (scripts/verras-dobbelsteen.ts): vervangt het icoon zodra hij geladen is.
+     :global omdat het script de elementen aanmaakt; kleur volgt de tekst. */
+  .verras-knop :global(.verras-knop__lottie) {
+    display: none;
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  .verras-knop[data-lottie='klaar'] :global(.verras-knop__lottie) {
+    display: block;
+  }
+  .verras-knop[data-lottie='klaar'] .verras-knop__icoon {
+    display: none;
+  }
+  .verras-knop :global(.verras-knop__lottie [fill]:not([fill='none'])) {
+    fill: currentColor;
+  }
+  .verras-knop :global(.verras-knop__lottie [stroke]:not([stroke='none'])) {
+    stroke: currentColor;
+  }
+  .project-filter__verras {
+    margin-inline-start: auto;
+  }
+  .project-filter__verras-overlay {
+    display: flex;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    margin-block-start: var(--space-2xs);
+  }
+  .verras-knop:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* "Verfijn" dicht en smal: Vorm en Kleur naast elkaar over de volle breedte.
+     Vanaf 64rem een vast raster met een kolom per groep (--groepen): open zijn alle groepen
+     even breed en loopt de laatste tegen de rechterkant; dicht staan Vorm en Kleur in de
+     eerste twee kolommen, op dezelfde plek als wanneer alles open is. */
+  @media (width < 64rem) {
+    .project-filter__body:not(:has(.project-filter__extra.is-open)) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+  }
+  @media (min-width: 64rem) {
+    .project-filter__body {
+      grid-template-columns: repeat(var(--groepen), minmax(0, 1fr));
+    }
+  }
+
+  /* Kleuren compact: alleen de swatch, naam en aantal voor screenreaders (visually-hidden)
+     en als tooltip. Aan = ring eromheen; geen underline. Kleur nooit als enige informatie
+     (WCAG 1.4.1): de naam staat in de toegankelijke naam en de tooltip. */
+  .project-filter__group--kleuren .options,
+  .project-filter__panel:modal .project-filter__group--kleuren .options {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+  }
+  .option--kleur {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem; /* raakvlak ≥ 24px (WCAG 2.5.8) */
+    block-size: 1.75rem;
+    border-radius: 50%;
+  }
+  .option--kleur .swatch {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    transition: box-shadow var(--duration) var(--ease);
+  }
+  .option--kleur:hover .swatch {
+    box-shadow: 0 0 0 1px var(--color-line), 0 0 0 3px var(--color-bg), 0 0 0 4px var(--color-line);
+  }
+  .option--kleur:has(input:checked) .swatch {
+    box-shadow: 0 0 0 1px var(--color-line), 0 0 0 3px var(--color-bg), 0 0 0 5px currentColor;
+  }
+  .option--kleur:has(input:focus-visible) {
+    outline-offset: 0;
+  }
+  .option--kleur:has(input:disabled) {
+    opacity: 0.25;
+  }
+  .option,
+  .action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-block-size: 1.75rem; /* raakvlak ≥ 24px (WCAG 2.5.8) */
+    cursor: pointer;
+    user-select: none;
+  }
+  .option__label,
+  .action {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--duration) var(--ease);
+  }
+  /* Tekstopties als lopende tekst: een lang label ("Papieren werkelijkheid") breekt om
+     en het aantal loopt er direct achter, in plaats van als losse kolom ernaast. */
+  .option:not(.option--kleur) {
+    display: block;
+    padding-block: 0.2em;
+  }
+  .option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .option:hover .option__label,
+  .action:hover {
+    text-decoration-color: var(--color-line);
+  }
+  .option:has(input:checked) .option__label,
+  .action[aria-pressed='true'] {
+    text-decoration-color: currentColor;
+  }
+  .option:has(input:focus-visible),
+  .action:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .option:has(input:disabled) {
+    cursor: not-allowed;
+    color: var(--color-muted);
+    opacity: 0.4;
+  }
+  .option:has(input:disabled):hover .option__label {
+    text-decoration-color: transparent;
+  }
+  /* Aantal per optie, klein in mono: verklaart meteen waarom een optie uit staat. */
+  .option__n,
+  .n {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .swatch {
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+
+  /* Actieregel */
+  .project-filter__bar {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3xs) var(--space-s);
-  }
-  legend {
-    font-weight: 600;
-    margin-block-end: var(--space-3xs);
-    inline-size: 100%;
-  }
-  label {
-    display: inline-flex;
-    gap: var(--space-3xs);
     align-items: center;
-    min-block-size: 1.5rem;
+    gap: 0 var(--space-m);
+    padding-block: var(--space-2xs);
+    border-block-end: var(--border-width) solid var(--color-line);
   }
-  .project-filter__footer {
+  /* Desktop: de lijn onder de actieregel alleen als "Verfijn" open is. */
+  @media (min-width: 40rem) {
+    .project-filter:not(:has(.project-filter__extra.is-open)) .project-filter__bar {
+      border-block-end-color: transparent;
+    }
+  }
+  .action {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  .action[hidden] {
+    display: none;
+  }
+  .project-filter__open {
+    display: none;
+  }
+  .chevron {
+    flex: none;
+    transition: rotate var(--duration) var(--ease);
+  }
+  .project-filter__more[aria-expanded='true'] .chevron {
+    rotate: 180deg;
+  }
+
+  /* Paneel. Desktop: gewoon in de pagina (dialog open via attribuut, niet modaal). */
+  .project-filter__panel {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    background: none;
+    color: inherit;
+  }
+  .project-filter__panel[open] {
+    display: grid;
+  }
+  .project-filter__head,
+  .project-filter__foot {
+    display: none;
+  }
+
+  /* Mobiel: knop "Filters" in de actieregel, "Verfijn" niet (in de overlay staat alles open). */
+  @media (width < 40rem) {
+    .project-filter__open {
+      display: inline-flex;
+    }
+    .project-filter__more {
+      display: none;
+    }
+  }
+  /* Overlay: schermvullend met kop, scrollende inhoud en een vaste knop onderaan.
+     Label boven de opties in plaats van ernaast. */
+  .project-filter__panel:modal {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100dvh;
+    grid-template-rows: auto 1fr auto;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+  /* In de overlay: rijen in plaats van kolommen, opties naast elkaar en alles open. */
+  .project-filter__panel:modal .project-filter__body,
+  .project-filter__panel:modal .project-filter__groups,
+  .project-filter__panel:modal .project-filter__extra {
+    display: block;
+  }
+  .project-filter__panel:modal .project-filter__group {
+    padding-block: var(--space-xs);
+    border-block-end: var(--border-width) solid var(--color-line);
+  }
+  .project-filter__panel:modal .options,
+  .project-filter__panel:modal .project-filter__group--opgave .options {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    columns: auto;
+  }
+  .project-filter__panel:modal .project-filter__head {
     display: flex;
     align-items: center;
-    gap: var(--space-s);
+    justify-content: space-between;
+    padding: var(--space-2xs) var(--space-s);
+    border-block-end: var(--border-width) solid var(--color-line);
+  }
+  .project-filter__head h2 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .project-filter__close {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin-inline-end: calc(-1 * var(--space-xs));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .project-filter__panel:modal .project-filter__body {
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--space-s);
+  }
+  .project-filter__panel:modal .project-filter__foot {
+    display: block;
+    padding: var(--space-s);
+    border-block-start: var(--border-width) solid var(--color-line);
+  }
+  .project-filter__show {
     inline-size: 100%;
+    min-block-size: 2.75rem;
+    justify-content: center;
+  }
+  :global(html:has(.project-filter__panel:modal)) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .option__label,
+    .option--kleur .swatch,
+    .action,
+    .chevron {
+      transition: none;
+    }
   }
 </style>

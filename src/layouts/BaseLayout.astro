@@ -1,44 +1,71 @@
 ---
-import type { ImageMetadata } from 'astro';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/index.css';
 import CookieConsent from '../components/CookieConsent.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import WordmarkDefs from '../components/brand/WordmarkDefs.astro';
+import Interlude from '../components/Interlude.astro';
+import Intro from '../components/Intro.astro';
 import SiteMeta from '../components/SiteMeta.astro';
-import { getContact, getSettings } from '../lib/content';
-import { organizationJsonLd } from '../lib/seo';
-import { cleanPath } from '../lib/url';
+import { maakVersie } from '../lib/brand/wordmark';
+import { getContact, getProjects, getSettings } from '../lib/content';
+import { kaartkleur } from '../lib/projectkleur';
+import VisualEditing from '../lib/sanity/VisualEditing';
+import type { SanityImage } from '../lib/schema';
+import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
 
 interface Props {
   title: string;
   description: string;
-  image?: ImageMetadata;
+  image?: SanityImage;
   imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: object[];
-  /** oklch()-waarde; overschrijft --accent op deze pagina. */
+  /** oklch()-waarde; overschrijft --accent op deze pagina (selectie, focusring: base.css). */
   accent?: string;
+  /** Tekst op --accent (zwart of wit op contrast), voor de tekstselectie. */
+  accentTekst?: string;
 }
 
-const { accent, jsonLd = [], ...meta } = Astro.props;
+const { accent, accentTekst, jsonLd = [], ...meta } = Astro.props;
+const accentStijl = [accent && `--accent: ${accent}`, accentTekst && `--accent-tekst: ${accentTekst}`].filter(Boolean).join('; ');
 const settings = await getSettings();
 const contact = await getContact();
-const isHome = cleanPath(Astro.url.pathname) === '/';
+// Bureau en website op elke pagina: projecten en de website verwijzen naar #organisatie.
+const structuredData = [organizationJsonLd(settings, contact), websiteJsonLd(settings), ...jsonLd];
+// Alleen in de iframe van de Presentation tool, met een geldige preview-cookie (middleware.ts).
+const visualEditing = Astro.locals.visualEditing;
+const stats = settings.analytics;
+// Umami telt alleen op het echte domein (`site` in astro.config): staging, deploy previews en netlify.app
+// laden het script wel, maar sturen niets.
+const siteHost = Astro.site?.hostname.replace(/^www\./, '');
+const umamiDomeinen = siteHost ? `${siteHost},www.${siteHost}` : undefined;
+// Woordmerkversies uit de Site-instellingen (leeg = woordmerk.json); de defs krijgen ze allemaal.
+const woordmerk = { intro: maakVersie(settings.woordmerk.intro), header: maakVersie(settings.woordmerk.header), footer: maakVersie(settings.woordmerk.footer) };
+// Intro: niet in de Presentation tool. Kleuren van alle projecten; de browser kiest er één (de CDN-cache is voor iedereen gelijk).
+// Dezelfde kleuren gebruikt de paginaovergang (curtain-lagado) voor zijn vlak.
+const introAan = settings.intro.aan && !visualEditing;
+const projecten = await getProjects();
+const projectKleuren = await Promise.all(projecten.map(kaartkleur));
+// Per projectpagina haar kleur, voor de overgang naar dat project (ook bij terug/vooruit).
+const kleurPerPad = Object.fromEntries(projecten.map((p, i) => [`/projecten/${p.slug}`, projectKleuren[i].vlak]));
 ---
 
 <!doctype html>
-<html lang={settings.taal} style={accent ? `--accent: ${accent}` : undefined}>
+<html lang={settings.taal} style={accentStijl || undefined} data-accent={accent ? '' : undefined} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/ABCArealVariable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta name="generator" content={Astro.generator} />
-    <SiteMeta settings={settings} {...meta} jsonLd={[...(isHome ? [organizationJsonLd(settings, contact)] : []), ...jsonLd]} />
+    <SiteMeta settings={settings} {...meta} jsonLd={structuredData} />
 
-    <!-- Thema vóór de eerste paint: alleen data-theme bij handmatige override; anders volgt CSS prefers-color-scheme. -->
+    <!-- Vóór de eerste paint: data-theme alleen bij handmatige override (anders volgt CSS prefers-color-scheme), en data-js. -->
     <script is:inline>
       (() => {
         const apply = (doc) => {
@@ -48,22 +75,65 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
           } catch {}
           if (theme === 'light' || theme === 'dark') doc.documentElement.dataset.theme = theme;
           else doc.documentElement.removeAttribute('data-theme');
+          // JS draait: woorden die inschuiven (words-in.ts) starten verborgen, zonder flits.
+          doc.documentElement.dataset.js = '';
         };
         apply(document);
         document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
       })();
     </script>
 
+    {
+      // Cookieloze statistiek: geen toestemming nodig (zie src/lib/consent.ts). Niet in dev en niet in de
+      // preview van de Studio, zodat redacteuren niet meetellen. Google Analytics laadt pas na toestemming.
+      !import.meta.env.DEV && !visualEditing && stats?.dienst === 'umami' && stats.umamiId && (
+        <script is:inline defer src={stats.umamiScript || 'https://cloud.umami.is/script.js'} data-website-id={stats.umamiId} data-domains={umamiDomeinen} />
+      )
+    }
+    {
+      !import.meta.env.DEV && !visualEditing && stats?.dienst === 'plausible' && stats.plausibleDomein && (
+        <script is:inline defer src={stats.plausibleScript || 'https://plausible.io/js/script.js'} data-domain={stats.plausibleDomein} />
+      )
+    }
+
     <ClientRouter fallback="swap" />
   </head>
   <body>
+    <!-- Paginatransities (Interlude, zie TRANSITIONS.md §7): direct kind van <body>. -->
+    <Interlude />
+    <Intro aan={introAan} duur={settings.intro.duur} kleuren={projectKleuren} kleurPerPad={kleurPerPad} versie={woordmerk.intro} />
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
-    <Header settings={settings} />
+    <WordmarkDefs versies={Object.values(woordmerk)} klein={woordmerk.header} />
+    <Header settings={settings} contact={contact} />
     <main id="inhoud" tabindex="-1">
       <slot />
     </main>
-    <Footer settings={settings} contact={contact} />
-    <CookieConsent />
+    <Footer settings={settings} />
+    <CookieConsent analytics={settings.analytics} />
+    <script>
+      // Module-script: draait één keer per sessie, ook met de ClientRouter.
+      import { initStatistiek } from '../lib/statistiek';
+      initStatistiek();
+    </script>
+    {visualEditing && <VisualEditing client:only="react" />}
+    {
+      visualEditing && (
+        <script is:inline>
+          // Alleen in de Presentation tool: elke klik wordt een volledige page load i.p.v. een
+          // ClientRouter-swap. De router haalt pagina's op via fetch (Sec-Fetch-Dest: empty), dus zonder
+          // Visual Editing; dan verliest de Studio de verbinding. Op window in de capture-fase: dit draait
+          // vóór Interlude en de router, die allebei links met data-astro-reload met rust laten.
+          window.addEventListener(
+            'click',
+            (event) => {
+              const link = event.target instanceof Element && event.target.closest('a[href]');
+              if (link) link.setAttribute('data-astro-reload', '');
+            },
+            true,
+          );
+        </script>
+      )
+    }
   </body>
 </html>
 
@@ -72,7 +142,7 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
     position: absolute;
     inset-block-start: var(--space-2xs);
     inset-inline-start: var(--space-2xs);
-    z-index: 10;
+    z-index: 60; /* boven de plakkende header (30) */
     padding: var(--space-2xs) var(--space-s);
     background: var(--color-fg);
     color: var(--color-bg);

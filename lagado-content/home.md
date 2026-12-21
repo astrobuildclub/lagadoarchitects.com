@@ -6,41 +6,41 @@ seo:
   beschrijving: ""
 
 blocks:
-  # 1. Hero: payoff + beeldraster. Eerste beeld laadt eager (LCP).
+  # 1. Intro (Figma): vier kolommen klein. Kop en subkop met wisselende woorden, adres, herkomst van de naam.
   - type: hero
-    kop: Een serieus buro voor speelse architectuur   # verplicht
-    subkop: ""                         # optioneel
-    beelden:                           # 1–5 beelden, verwijzing naar projectbeeld
-      - { project: workhome-playhome, src: 01.jpg, alt: "" }   # alt verplicht
+    kop: Wij zijn een serieus bureau voor  # verplicht; het wisselwoord staat op een eigen regel
+    kopWissel:                         # optioneel; de eerste staat er vast, daarna wissel per zin
+      - speelse architectuur
+      - kleurrijke interieurs
+      - uitdagende landschappen
+      - heldere vormen
+      - krachtige kleuren
+      - slimme gelaagdheid
+      - ruimtes die verrassen
+    subkop: We ontwerpen               # optioneel
+    subkopWissel:
+      - van nok tot fundering
+      - van bed tot flat
+      - van deur tot dorp
+      - van kelder tot kap
+      - van plank tot plein
+      - van tegel tot tuin
+      - van stoel tot stad
+    adres: false                       # Figma (447:2103): alleen kop en subkop; adres en tekst staan in de footer
+    beelden: []                        # 0–5 beelden; uitgezet: direct het projectraster.
 
-  # 2. Statement: één korte alinea over hoe Lagado werkt.
-  - type: text
-    kop: ""
-    tekst: |
-      TODO: 2–3 zinnen. Bron: "We maken leefomgevingen die sociale interactie
-      bevorderen en uitnodigen tot divers gebruik."
-
-  # 3. Geselecteerd werk: handmatig gekozen; homepageGrootte (s/m/l) stuurt het raster.
+  # 2. Geselecteerd werk: projecten met `featured: true`, op `volgorde`. Per project kiest
+  #    `kaartvorm` de vorm. Vast aantal: `limit` kaarten in de vaste indeling uit Figma (halve kaart midden boven).
   - type: projectGrid
-    kop: Geselecteerd werk
-    slugs:
-      - workhome-playhome
-      - huis-aan-de-maas
-      - koffiebar-binnenweg
-      - atelier-kralingen
-      - speelplein-zuid
-      - winkel-witte-de-with
-    limit: 6
-    linkNaarOverzicht: { label: Alle projecten, href: /projecten }
+    kop: ""                            # leeg = geen sectietitel
+    featured: true
+    limit: 8
+    meer: false                        # vast aantal, geen "Meer projecten"
+    linkNaarOverzicht: { label: alle projecten, href: /projecten }
+    links:
+      - { label: over, href: /over }
 
-  # 4. Pers & awards: logo's of namen, geen lange lijst.
-  - type: list
-    soort: pers
-    kop: Gepubliceerd in
-    toonUit: bureau                    # haalt de laatste 5 pers-items uit bureau.md
-    limit: 5
-
-  # 5. Afsluiter
+  # 3. Afsluiter
   - type: cta
     tekst: Een project in gedachten?
     label: Neem contact op

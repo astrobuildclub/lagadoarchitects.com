@@ -7,12 +7,18 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
+  font-variation-settings: 'DRKM' var(--font-darkmode);
   font-size: var(--step-0);
   line-height: var(--leading-normal);
+  overflow-x: clip; /* geen scrollbalkflits als een paginatransitie de content verschuift */
 }
 
-h1, h2, h3, h4 { line-height: var(--leading-tight); font-weight: 600; }
-h1 { font-size: var(--step-5); }
+/* Areal heeft geen echte cursief maar een slant-as: expliciet zodat er niets wordt gesynthetiseerd. */
+em, i, cite { font-style: oblique 12deg; }
+
+h1, h2, h3, h4 { line-height: var(--leading-tight); font-weight: 600; letter-spacing: -0.03ch; }
+/* Paginatitels even strak als de hero-kop. */
+h1 { font-size: var(--step-5); letter-spacing: -0.03em; }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); }
 
@@ -24,7 +30,22 @@ a:hover { text-decoration-thickness: 2px; }
   outline-offset: 3px;
 }
 
-::selection { background: var(--accent); color: var(--color-on-accent); }
+::selection { background: var(--accent); color: var(--accent-tekst, var(--color-on-accent)); }
+
+/* Pagina met een eigen accent (projecten): de focusring in die kleur, maar zo licht of donker
+   dat hij minstens 3:1 haalt tegen de achtergrond (WCAG 1.4.11): licht thema hooguit L 50%,
+   donker thema minstens L 75%. Tint en verzadiging blijven die van het project. */
+:root[data-accent] {
+  --color-focus: oklch(from var(--accent) min(l, 0.5) c h);
+}
+:root[data-accent][data-theme='dark'] {
+  --color-focus: oklch(from var(--accent) max(l, 0.75) c h);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-accent]:not([data-theme='light']) {
+    --color-focus: oklch(from var(--accent) max(l, 0.75) c h);
+  }
+}
 
 figcaption { font-size: var(--step--1); color: var(--color-muted); margin-block-start: var(--space-2xs); }
 
@@ -47,3 +68,21 @@ hr { border: 0; border-block-start: var(--border-width) solid var(--color-line);
   transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .button:hover { background: var(--color-fg); color: var(--color-bg); }
+
+/* Woordmaskers (src/scripts/words-in.ts): padding + negatieve marge geeft ruimte
+   aan staarten zonder dat de regel hoger wordt. */
+[data-words-in] .w {
+  display: inline-block;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+  clip-path: inset(0);
+}
+[data-words-in] .w__i {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-words-in] .w__i {
+    opacity: 0;
+  }
+}

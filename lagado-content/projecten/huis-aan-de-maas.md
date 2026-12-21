@@ -3,36 +3,39 @@
 
 title: Huis aan de Maas
 tagline: Een smalle rijwoning met uitzicht over de rivier.
+vraag: ""
 intro: |
   TODO: korte intro. Placeholder voor het homepage-raster.
 
-type: beide
-programma: woning
-functie: Rijwoning
-oppervlakte: 98
+type: thuiskomen
+vorm: [recht, schuin]
+kleuren: [groen, wit]
+status: af
+schaal: huis
+materialen: [steen, hout]
+opgave: [verbouw, interieur]
+prijsklasse: null
+
 locatie: { plaats: Rotterdam, wijk: Feijenoord }
-status: gerealiseerd
+omvang: 98
+opdrachtgeverType: particulier
+opdrachtgever: ""
+bouwteam: []
+fotografie: []
 jaarOpdracht: 2019
 jaarOplevering: 2021
-opdrachtgeverType: prive
-opdrachtgever: Privé
-
-stijl: serieus
-themas: [gelaagdheid]
-doelgroep: [stellen]
-prijsklasse: null
+programma: woning
 
 accentkleur: ""
 kleurpalet: []
 
 hero: { src: 01.jpg, alt: "" }
-featured: true
-homepageGrootte: m
+featured: false
+homepageGrootte: breed
 volgorde: 2
 gerelateerd: []
 
 credits: []
-fotografie: []
 pers: []
 awards: []
 pressKit: ""

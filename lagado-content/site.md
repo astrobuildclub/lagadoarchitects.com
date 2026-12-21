@@ -1,17 +1,22 @@
 ---
 # Globale instellingen. Wordt in Sanity het singleton-document `siteSettings`.
 siteNaam: LAGADO architects            # verplicht
-payoff: Een serieus buro voor speelse architectuur   # verplicht
+payoff: Een serieus bureau voor speelse architectuur   # verplicht
 taal: nl
 url: https://lagadoarchitects.com      # verplicht, zonder slash aan het eind
 
 navigatie:                             # verplicht, max 5 items
   - { label: Projecten, href: /projecten }
-  - { label: Bureau,    href: /bureau }
+  - { label: Over,      href: /over }        # content in bureau.md
   - { label: Contact,   href: /contact }
 
 footer:
-  tekst: ""                            # optioneel, korte regel
+  tekst: >-                           # optioneel; Figma (449:6819): herkomst van de naam (bron: teksten_v4)
+    LAGADO is een verwijzing naar The Grand Academy of Lagado uit Gulliver’s Travels. Daar
+    werkte een architect die probeerde om huizen te bouwen, beginnend bij de nok en eindigend
+    met de fundering. Onze naam is een ode aan deze onbevangen, creatieve en optimistische
+    houding. Net als hij zoeken we naar onverwachte ruimtelijke oplossingen en denken we
+    altijd in mogelijkheden.
   links:                               # social/extern; contactgegevens komen uit contact.md
     - { label: Instagram, href: https://www.instagram.com/lagadoarchitects }   # TODO: controleren
     - { label: LinkedIn,  href: "" }                                           # TODO: url van Victor
@@ -23,6 +28,10 @@ seo:
   deelAfbeelding: { src: "", alt: "" } # optioneel, 1200×630, anders /og-default.png
 
 projecten:
+  # Ondertitel op /projecten (teksten_v4). Eerste alinea groot, een tweede alinea kleiner.
+  # Een link naar #verras wordt ook een "Verras me"-knop; de dobbelsteen staat al bij de filters.
+  intro: |
+    Ontdek ons werk op vorm, kleur of laat je verrassen.
   toonPrijsfilter: false               # prijsklasse nooit tonen zonder akkoord van Victor
 
 # Statistiek: cookieloos script, alleen actief als PUBLIC_ANALYTICS_* in .env staat

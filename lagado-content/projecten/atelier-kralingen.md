@@ -3,36 +3,39 @@
 
 title: Atelier Kralingen
 tagline: Werkplek en showroom in een voormalige garage.
+vraag: ""
 intro: |
   TODO: korte intro. Placeholder voor het homepage-raster.
 
-type: binnenkant
-programma: kantoor
-functie: Atelier / showroom
-oppervlakte: 110
+type: de-hort-op
+vorm: [recht]
+kleuren: [wit, grijs]
+status: bijna
+schaal: kamer
+materialen: [beton, glas]
+opgave: [verbouw]
+prijsklasse: null
+
 locatie: { plaats: Rotterdam, wijk: Kralingen }
-status: in-uitvoering
-jaarOpdracht: 2024
-jaarOplevering: 2026
+omvang: 110
 opdrachtgeverType: zakelijk
 opdrachtgever: ""
-
-stijl: beide
-themas: [vorm]
-doelgroep: []
-prijsklasse: null
+bouwteam: []
+fotografie: []
+jaarOpdracht: 2024
+jaarOplevering: 2026
+programma: kantoor
 
 accentkleur: ""
 kleurpalet: []
 
 hero: { src: 01.jpg, alt: "" }
-featured: true
-homepageGrootte: m
+featured: false
+homepageGrootte: hoog
 volgorde: 4
 gerelateerd: []
 
 credits: []
-fotografie: []
 pers: []
 awards: []
 pressKit: ""

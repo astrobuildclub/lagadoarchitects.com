@@ -1,0 +1,42 @@
+/*
+ * De drie vormen uit het filter `vorm`, gedeeld door projectkaarten en diensten.
+ * Zet `data-vorm` op een element en gebruik --vorm-radius en --vorm-clip op het vlak:
+ * recht = afgeronde hoeken, rond = cirkel of pil, schuin = parallellogram.
+ */
+[data-vorm] {
+  --vorm-radius: var(--space-s);
+  --vorm-schuin: var(--space-l);
+  --vorm-clip: none;
+}
+[data-vorm='rond'] {
+  --vorm-radius: 100vmax;
+}
+[data-vorm='schuin'] {
+  --vorm-radius: 0;
+  --vorm-clip: polygon(var(--vorm-schuin) 0, 100% 0, calc(100% - var(--vorm-schuin)) 100%, 0 100%);
+}
+
+/*
+ * Kaartvorm in het homeraster (`kaartvorm`, anders afgeleid van `vorm`). Overschrijft de
+ * vorm hierboven: ovaal = pil of cirkel, afgerond = grote ronding, zacht = ronding s (16px),
+ * recht = kleine ronding (12px, Figma), schuin = parallellogram.
+ */
+[data-kaartvorm] {
+  --vorm-clip: none;
+}
+[data-kaartvorm='ovaal'] {
+  --vorm-radius: 100vmax;
+}
+[data-kaartvorm='afgerond'] {
+  --vorm-radius: var(--space-5xl);
+}
+[data-kaartvorm='zacht'] {
+  --vorm-radius: var(--space-s);
+}
+[data-kaartvorm='recht'] {
+  --vorm-radius: var(--space-xs);
+}
+[data-kaartvorm='schuin'] {
+  --vorm-radius: 0;
+  --vorm-clip: polygon(var(--vorm-schuin) 0, 100% 0, calc(100% - var(--vorm-schuin)) 100%, 0 100%);
+}

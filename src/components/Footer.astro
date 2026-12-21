@@ -1,87 +1,124 @@
 ---
-import { downloadUrl } from '../lib/images';
-import type { Contact, Settings } from '../lib/schema';
+// Footer: vier kolommen uit de
+// site-instellingen in Sanity (Footer → Kolommen). De eerste is twee keer zo breed (herkomst van de naam).
+// Bovenaan het kinetische woordmerk over de volle breedte (zwart-wit), dan de tagline groot (Footer → Tagline) en de kolommen.
+// Een link naar #cookies wordt de knop Cookie-instellingen (richtext/Link.astro).
+import Wordmark from './brand/Wordmark.astro';
+import { maakVersie } from '../lib/brand/wordmark';
+import RichText from './RichText.astro';
+import { heeftTekst } from '../lib/richtext';
+import type { Settings } from '../lib/schema';
 
 interface Props {
   settings: Settings;
-  contact: Contact;
 }
-const { settings, contact } = Astro.props;
-const { adres, bedrijf } = contact;
-const links = [...settings.footer.links, ...contact.social]
-  .filter((l, i, all) => l.href && all.findIndex((x) => x.href === l.href) === i);
-const downloads = contact.downloads.map((d) => ({ ...d, url: downloadUrl(d.bestand) })).filter((d) => d.url);
-const tel = contact.telefoon?.replace(/[^\d+]/g, '').replace('(0)', '');
+const { settings } = Astro.props;
+const kolommen = settings.footer.kolommen.filter((k) => heeftTekst(k.tekst));
+const tagline = settings.footer.tagline?.trim();
 ---
 
 <footer class="site-footer">
-  <div class="wrapper site-footer__grid">
-    <div>
-      <p class="site-footer__name">{settings.siteNaam}</p>
-      <p class="muted">{settings.payoff}</p>
-      {settings.footer.tekst && <p>{settings.footer.tekst}</p>}
-    </div>
-
-    <address>
-      {adres.naam && <>{adres.naam}<br /></>}
-      {adres.straat}<br />
-      {adres.postcode} {adres.plaats}
-      {contact.email && <><br /><a href={`mailto:${contact.email}`}>{contact.email}</a></>}
-      {contact.telefoon && <><br /><a href={`tel:${tel}`}>{contact.telefoon}</a></>}
-    </address>
-
+  <div class="wrapper wrapper--full site-footer__inner">
+    <Wordmark mono versie={maakVersie(settings.woordmerk.footer)} class="site-footer__wordmark" label={settings.siteNaam} />
     {
-      links.length > 0 && (
-        <ul role="list" aria-label="Social media">
-          {links.map((l) => (
-            <li>
-              <a href={l.href} rel="noopener">{l.label}</a>
-            </li>
+      tagline && (
+        <p class="site-footer__tagline" data-words-in>
+          {tagline.split(/\s+/).map((woord, i) => (
+            <>
+              {i > 0 && ' '}
+              <span class="w">
+                <span class="w__i">{woord}</span>
+              </span>
+            </>
           ))}
-        </ul>
+        </p>
       )
     }
-
-    <ul role="list" class="site-footer__legal">
-      {bedrijf.kvk && <li>KvK {bedrijf.kvk}</li>}
-      {bedrijf.btw && <li>btw {bedrijf.btw}</li>}
-      {bedrijf.architectenregister && <li>Architectenregister {bedrijf.architectenregister}</li>}
-      {downloads.map((d) => <li><a href={d.url} download>{d.label}</a></li>)}
-      <li><a href={settings.footer.privacy}>Privacy</a></li>
-      <li>
-        <button type="button" class="link-button" data-cc="show-preferencesModal">Cookie-instellingen</button>
-      </li>
-    </ul>
+    <div class="site-footer__grid">
+      {
+        kolommen.map((k, i) => (
+          <div
+            class:list={['site-footer__kolom', i === 0 && 'site-footer__tekst']}
+            data-words-in={i === 0 ? 'split' : undefined}
+          >
+            <RichText value={k.tekst} />
+          </div>
+        ))
+      }
+    </div>
   </div>
 </footer>
 
+<script>
+  import '../scripts/words-in';
+</script>
+
 <style>
+  /* Pagina-kleuren met een dunne lijn erboven; alles op step--1. */
   .site-footer {
     margin-block-start: var(--space-3xl);
-    padding-block: var(--space-xl);
-    border-block-start: var(--border-width) solid var(--color-line);
+    padding-block: var(--space-2xl);
+    border-block-start: var(--border-width) solid var(--color-surface);
     font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.125;
+  }
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+  .site-footer :global(.site-footer__wordmark) {
+    inline-size: 100%;
+  }
+  /* Dichter op het woordmerk: --space-m in plaats van de grid-gap (--space-2xl). */
+  .site-footer__tagline {
+    margin: calc(var(--space-m) - var(--space-2xl)) 0 0;
+    font-size: var(--step-2);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   .site-footer__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-l);
+    gap: var(--space-m);
+    line-height: 1.33;
   }
-  .site-footer__name {
-    font-weight: 700;
+  @media (min-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  address {
-    font-style: normal;
+  /* Vijf kolommen; de tekst over twee. */
+  @media (min-width: 64rem) {
+    .site-footer__grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .site-footer__tekst {
+      grid-column: span 2;
+    }
   }
-  .site-footer__legal {
-    color: var(--color-muted);
+  .site-footer__tekst {
+    max-inline-size: 60ch;
   }
-  .link-button {
+  .site-footer__kolom :global(p + p) {
+    margin-block-start: 1.33em;
+  }
+  .site-footer :global(a) {
+    text-decoration: none;
+  }
+  .site-footer :global(a:hover) {
+    text-decoration: underline;
+  }
+  .site-footer :global(.link-button) {
     padding: 0;
     border: 0;
     background: none;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
     cursor: pointer;
+  }
+  .site-footer :global(.link-button:hover) {
+    text-decoration: underline;
   }
 </style>

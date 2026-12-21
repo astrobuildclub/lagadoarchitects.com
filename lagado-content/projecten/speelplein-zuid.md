@@ -3,35 +3,39 @@
 
 title: Speelplein Zuid
 tagline: Openbare ruimte die uitnodigt tot spelen en ontmoeten.
+vraag: ""
 intro: |
   TODO: korte intro. Placeholder voor het homepage-raster.
 
-type: buitenkant
-programma: openbare-ruimte
-functie: Speelplein
-oppervlakte: 800
+type: de-hort-op
+vorm: [rond]
+kleuren: [rood, geel, blauw]
+status: opgetekend
+schaal: plein
+materialen: [beton]
+opgave: [landschap]
+prijsklasse: null
+
 locatie: { plaats: Rotterdam, wijk: Charlois }
-status: ontwerp
-jaarOpdracht: 2025
+omvang: 800
 opdrachtgeverType: publiek
 opdrachtgever: Gemeente Rotterdam
-
-stijl: speels
-themas: [vorm, kleur]
-doelgroep: [gezinnen]
-prijsklasse: null
+bouwteam: []
+fotografie: []
+jaarOpdracht: 2025
+jaarOplevering: 0
+programma: openbare-ruimte
 
 accentkleur: ""
 kleurpalet: []
 
 hero: { src: 01.jpg, alt: "" }
-featured: true
-homepageGrootte: l
+featured: false
+homepageGrootte: hoog
 volgorde: 5
 gerelateerd: []
 
 credits: []
-fotografie: []
 pers: []
 awards: []
 pressKit: ""

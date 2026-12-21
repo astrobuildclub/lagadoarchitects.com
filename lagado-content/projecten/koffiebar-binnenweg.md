@@ -3,36 +3,39 @@
 
 title: Koffiebar Binnenweg
 tagline: Een speelse horecazaak in een bestaand casco.
+vraag: ""
 intro: |
   TODO: korte intro. Placeholder voor het homepage-raster.
 
-type: binnenkant
-programma: horeca
-functie: Koffiebar
-oppervlakte: 42
+type: de-hort-op
+vorm: [rond]
+kleuren: [geel, roze]
+status: af
+schaal: kamer
+materialen: [tegels, metaal]
+opgave: [interieur]
+prijsklasse: null
+
 locatie: { plaats: Rotterdam, wijk: Middelland }
-status: gerealiseerd
-jaarOpdracht: 2022
-jaarOplevering: 2023
+omvang: 42
 opdrachtgeverType: zakelijk
 opdrachtgever: ""
-
-stijl: speels
-themas: [kleur, vorm]
-doelgroep: []
-prijsklasse: null
+bouwteam: []
+fotografie: []
+jaarOpdracht: 2022
+jaarOplevering: 2023
+programma: horeca
 
 accentkleur: ""
 kleurpalet: []
 
 hero: { src: 01.jpg, alt: "" }
-featured: true
-homepageGrootte: s
+featured: false
+homepageGrootte: breed
 volgorde: 3
 gerelateerd: []
 
 credits: []
-fotografie: []
 pers: []
 awards: []
 pressKit: ""
