@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | **Klant** | LAGADO architects (Victor Verhagen) |
-| **Bedrijf** | All This |
+| **Bedrijf** | MIERAS |
 | **Status** | WIP: scaffold v1 live op Netlify, ontwerp volgt |
 | **SLA** | TODO (optioneel, zie voorstel) |
 | **Live** | TODO — domein bij cloud86 (alleen DNS); tijdelijk [lagadoarchitects.netlify.app](https://lagadoarchitects.netlify.app/) |
-| **Netlify** | team All This, site `lagadoarchitects` → [lagadoarchitects.netlify.app](https://lagadoarchitects.netlify.app/) |
+| **Netlify** | team All This (`allthis-digital`, wordt overgenomen door MIERAS), site `lagadoarchitects` → [lagadoarchitects.netlify.app](https://lagadoarchitects.netlify.app/) |
 | **CMS** | Sanity, project `unque637`, dataset `production`. Studio op [`/admin`](https://lagadoarchitects.netlify.app/admin), met live preview (Presentation). Plan en stand: `docs/sanity-plan.md`. |
-| **Repo** | [github.com/astrobuildclub/lagadoarchitects.com](https://github.com/astrobuildclub/lagadoarchitects.com) |
+| **Repo** | [github.com/mieras/lagadoarchitects.com](https://github.com/mieras/lagadoarchitects.com) |
 | **Notion** | TODO |
 
 ## Stack
@@ -131,4 +131,4 @@ Features gaan via een PR naar `staging`. Naar `main` alleen gebundelde releases 
 
 ---
 
-Eigenaar: All This · Wat er gedaan is: zie [`CHANGELOG.md`](CHANGELOG.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md)
+Eigenaar: Maarten Mieras (MIERAS) · Wat er gedaan is: zie [`CHANGELOG.md`](CHANGELOG.md) · Werkafspraken: [`AGENTS.md`](AGENTS.md)
