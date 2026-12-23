@@ -134,7 +134,7 @@ export const kleur = defineType({
   title: 'Kleur',
   type: 'object',
   fields: [
-    defineField({ name: 'label', title: 'Label', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'label', title: 'Naam', description: 'Bv. Blauw of Brons', type: 'string', validation: (r) => r.required() }),
     defineField({
       name: 'hex',
       title: 'Hex',
@@ -143,8 +143,17 @@ export const kleur = defineType({
       components: { input: KleurInput },
       validation: (r) => r.regex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i, { name: 'hex' }).warning('Gebruik een hexwaarde, bv. #1f4fd1'),
     }),
+    defineField({
+      name: 'aanduiding',
+      title: 'Eigen label',
+      description: 'Optioneel, bv. een RAL-code, materiaal of merk. Komt op de site in plaats van de hexcode; leeg = de hexcode.',
+      type: 'string',
+    }),
   ],
-  preview: { select: { title: 'label', subtitle: 'hex' } },
+  preview: {
+    select: { title: 'label', hex: 'hex', aanduiding: 'aanduiding' },
+    prepare: ({ title, hex, aanduiding }) => ({ title, subtitle: [aanduiding, hex].filter(Boolean).join(' · ') }),
+  },
 });
 
 export const persoon = defineType({

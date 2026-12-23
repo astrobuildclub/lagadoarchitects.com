@@ -5,7 +5,7 @@ import type { ImageScope } from '../../lib/images';
 
 export interface BlockScope extends ImageScope {
   /** Kleurpalet van het project; fallback voor een leeg `colors`-blok. */
-  kleurpalet?: { label: string; hex: string }[];
+  kleurpalet?: { label: string; hex: string; aanduiding?: string }[];
 }
 
 export interface BlockProps<T extends Block['type']> {
