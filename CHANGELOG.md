@@ -7,6 +7,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Gewijzigd
+- Contactgegevens: functie van de contactpersoon in dezelfde kleur als de rest, niet meer grijs
+
 ## [2026-12-21]
 
 ### Onderhoud
