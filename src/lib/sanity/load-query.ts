@@ -1,10 +1,12 @@
 // Alle Sanity-content loopt via deze functie (standards/SANITY.md §3, stap 5).
 // Nooit zelf `perspective`, `token` of `stega` zetten in componenten.
 import type { QueryParams } from '@sanity/client';
+import { getSecret } from 'astro:env/server';
 import { sanityClient } from 'sanity:client';
 import { isVisualEditing, requestQueries } from './visual-editing';
 
-const token = import.meta.env.SANITY_API_READ_TOKEN;
+// Niet via import.meta.env: dan komt de waarde in de serverbundel.
+const token = getSecret('SANITY_API_READ_TOKEN');
 
 export async function loadQuery<QueryResponse>({ query, params }: { query: string; params?: QueryParams }) {
   const visualEditingEnabled = isVisualEditing();
