@@ -60,6 +60,7 @@ Open **Projecten** → **+** (nieuw) of een bestaand project. Een project heeft 
 **Beeld & weergave**:
 - **Hero-beeld**: het hoofdbeeld (verplicht).
 - **Accentkleur**: kleur van de kaart en de pagina. Leeg = automatisch uit het hero-beeld.
+- **Kleurpalet**: de kleuren voor de bouwsteen *Kleurpalet*. Per kleur een naam en een hexkleur. Vul je bij **Eigen label** iets in (bv. een RAL-code, materiaal of merk), dan staat dat op de site in plaats van de hexcode.
 - **Uitgelicht op de home**, **kaartgrootte** en **kaartvorm** op de home.
 - **Volgorde**: laag getal = eerder in de lijst.
 - **Gerelateerd**: max. 3 projecten onderaan. Leeg = het volgende project.
@@ -85,7 +86,7 @@ Projectverhalen, de home en pagina's als *Over* bestaan uit bouwstenen. Met **+ 
 | **Beeld naast tekst** | Beeld en tekst naast elkaar |
 | **Voor en na** | Twee beelden met een schuifje ertussen |
 | **Video** | Video van YouTube of Vimeo (bezoekers geven eerst toestemming, zie hieronder) |
-| **Kleurpalet** | De kleuren van het project (uit *Beeld & weergave*) |
+| **Kleurpalet** | De kleuren van het project (uit *Beeld & weergave*), met naam en hexcode of een eigen label |
 | **Projecten** | Een raster met projecten: alle, uitgelicht, een vaste selectie of een filter |
 | **Team** | Teamleden met foto |
 | **Diensten** | Wat LAGADO doet, in drie weergaven (zie hieronder) |

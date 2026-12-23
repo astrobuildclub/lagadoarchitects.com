@@ -7,6 +7,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Toegevoegd
+- Kleurpalet: per kleur een optioneel *Eigen label* (bv. RAL-code, materiaal of merk) dat op de site de hexcode vervangt; het bestaande veld *Label* heet in de Studio nu *Naam*
+
 ### Gewijzigd
 - Contactgegevens: functie van de contactpersoon in dezelfde kleur als de rest, niet meer grijs
 - Footer: credit is nu "website by mieras.xyz" (staat in Sanity; omgezet met `scripts/sanity/2026-12-23-footer-credit.ts`)

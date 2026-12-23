@@ -138,7 +138,8 @@ const videoBlock = z.object({
   verhouding: z.enum(['auto', '16:9', '21:9', '4:3', '1:1', '9:16']).default('auto'),
 });
 
-const kleur = z.object({ label: invulplek, hex: invulplek });
+/** `aanduiding` = eigen label (RAL-code, materiaal, merk), vervangt de getoonde hexcode. */
+const kleur = z.object({ label: invulplek, hex: invulplek, aanduiding: text });
 const colorsBlock = z.object({
   type: z.literal('colors'),
   kleuren: z.array(kleur).default([]),

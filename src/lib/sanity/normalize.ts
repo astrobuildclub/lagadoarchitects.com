@@ -8,6 +8,7 @@ import type { z } from 'astro/zod';
 const TOON = new Set([
   'title', 'tagline', 'vraag', 'kop', 'subkop', 'caption', 'naam', 'rol', 'titel', 'medium',
   'tekst', 'text', 'label', 'opdrachtgever', 'plaats', 'wijk', 'siteNaam', 'payoff', 'straat', 'postcode', 'bezoek',
+  'aanduiding',
 ]);
 
 /** Beeld zonder bestand: alleen nog alt/caption over. */

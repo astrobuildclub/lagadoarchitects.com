@@ -1,8 +1,9 @@
 ---
 // Kleurpalet van het project. Leeg blok → kleurpalet uit de projectgegevens.
 // Kleuren zonder hex (nog niet ingevuld) worden overgeslagen.
+// Een eigen label (`aanduiding`, bv. RAL-code of materiaal) vervangt de getoonde hexcode.
 import { hexToOklch } from '../../lib/color';
-import type { BlockProps } from './scope';
+import { has, type BlockProps } from './scope';
 
 type Props = BlockProps<'colors'>;
 const { block, scope } = Astro.props;
@@ -17,7 +18,7 @@ const kleuren = source.map((k) => ({ ...k, oklch: hexToOklch(k.hex) })).filter((
         {kleuren.map((k) => (
           <li style={`--swatch: ${k.oklch}`}>
             <span class="colors__label">{k.label}</span>
-            <span class="colors__hex">{k.hex.toUpperCase()}</span>
+            <span class="colors__code">{has(k.aanduiding) ? k.aanduiding : k.hex.toUpperCase()}</span>
           </li>
         ))}
       </ul>
@@ -41,7 +42,8 @@ const kleuren = source.map((k) => ({ ...k, oklch: hexToOklch(k.hex) })).filter((
     color: oklch(from var(--swatch) clamp(0, (0.62 - l) * 1000, 1) 0 0);
     font-size: var(--step--1);
   }
-  .colors__hex {
+  .colors__code {
     font-family: var(--font-mono);
+    overflow-wrap: anywhere;
   }
 </style>
