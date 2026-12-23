@@ -42,8 +42,8 @@ Migratie naar Sanity (eenmalig, herhaalbaar): `npm run migrate -- --dry-run` en 
 
 | Naam | Waarvoor | Waar te vinden |
 |---|---|---|
-| `FONTS_URL` | Map-URL waar `scripts/fonts.mjs` de woff2's ophaalt als `public/fonts/` leeg is (Netlify): `https://raw.githubusercontent.com/All-This/fonts/main/abc-areal` | Privé-repo `All-This/fonts` |
-| `FONTS_TOKEN` | Fine-grained GitHub-token, alleen `All-This/fonts`, Contents: Read-only. Geheim, nooit `PUBLIC_`. Verloopt: tijdig vernieuwen. | GitHub → Settings → Developer settings → Fine-grained tokens |
+| `FONTS_URL` | Map-URL waar `scripts/fonts.mjs` de woff2's ophaalt als `public/fonts/` leeg is (Netlify): `https://raw.githubusercontent.com/mieras/fonts/main/abc-areal` | Privé-repo `mieras/fonts` |
+| `FONTS_TOKEN` | Fine-grained GitHub-token `lagadoarchitects-fonts-read`, alleen `mieras/fonts`, Contents: Read-only. Geheim, nooit `PUBLIC_`. Heeft geen einddatum: bij een lek zelf intrekken en vervangen. | GitHub → Settings → Developer settings → Fine-grained tokens |
 | `PUBLIC_SANITY_PROJECT_ID` | Sanity-project | sanity.io/manage → project |
 | `PUBLIC_SANITY_DATASET` | Dataset (`production`) | Idem |
 | `SANITY_API_READ_TOKEN` | Server-only token (Viewer) voor Visual Editing; zonder token werkt de site, alleen de preview niet | sanity.io/manage → API → Tokens |
@@ -59,7 +59,7 @@ De licentie (§10) verbiedt fonts in publieke repositories, en deze repo is publ
 - `public/fonts/` staat in `.gitignore`. Nodig: `ABCArealVariable.woff2` en `ABCArealMonoVariable.woff2`.
 - `scripts/fonts.mjs` draait vóór `dev` en `build`. Ontbreken de bestanden, dan haalt het ze op via `FONTS_URL` (+ `FONTS_TOKEN`).
   Het script leest ook `.env`. Lokaal zonder fonts: waarschuwing en systeemfonts. Op Netlify: bouwfout.
-- Bron: privé-repo [`All-This/fonts`](https://github.com/All-This/fonts) (map `abc-areal/`). Lokaal kun je ze daar ook uit kopiëren, of uit Dropbox All This → Resources/Fonts.
+- Bron: privé-repo [`mieras/fonts`](https://github.com/mieras/fonts) (map `abc-areal/`, met de licentievoorwaarden). Lokaal kun je ze daar ook uit kopiëren.
 - Tokens: `--font-sans`, `--font-mono`, `--font-darkmode` (Areal-as `DRKM`, staat op 1 in dark mode).
 
 ## Structuur
