@@ -46,6 +46,7 @@ Migratie naar Sanity (eenmalig, herhaalbaar): `npm run migrate -- --dry-run` en 
 | `FONTS_TOKEN` | Fine-grained GitHub-token `lagadoarchitects-fonts-read`, alleen `mieras/fonts`, Contents: Read-only. Geheim, nooit `PUBLIC_`. Heeft geen einddatum: bij een lek zelf intrekken en vervangen. | GitHub → Settings → Developer settings → Fine-grained tokens |
 | `PUBLIC_SANITY_PROJECT_ID` | Sanity-project | sanity.io/manage → project |
 | `PUBLIC_SANITY_DATASET` | Dataset (`production`) | Idem |
+| `PUBLIC_TICKETS_API` | Adres van de tickets-function; leeg = geen tabblad *Tickets* in de Studio | `~/Code/_standards/TICKETS.md` §4 |
 | `SANITY_API_READ_TOKEN` | Server-only token (Viewer) voor Visual Editing; zonder token werkt de site, alleen de preview niet | sanity.io/manage → API → Tokens |
 | `SANITY_API_WRITE_TOKEN` | Alleen lokaal (Editor), voor het migratiescript; daarna intrekken | Idem |
 
