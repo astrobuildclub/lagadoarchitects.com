@@ -13,6 +13,7 @@ Ontwerp (merk, raster, kleur, typografie, ruimte, vorm, beweging): `DESIGN.md`, 
 - Branchnamen: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Commit nooit `.env`-bestanden of tokens. Nieuwe variabelen: naam toevoegen aan `.env.example` en de README-tabel.
 - Variabelen met `PUBLIC_` komen in de browser terecht: nooit voor tokens.
+- Geheimen (tokens, webhook-secrets) lees je met `getSecret()` uit `astro:env/server`, niet met `import.meta.env`: dan komt de waarde letterlijk in de serverbundel.
 - Dev-server op de achtergrond: `npx astro dev --background` (beheer met `astro dev stop|status|logs`).
 
 ## Documentatie bijhouden (verplicht)

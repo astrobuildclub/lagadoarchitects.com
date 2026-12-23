@@ -13,11 +13,13 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Onderhoud
 - Repo verhuisd van `astrobuildclub` naar `mieras`; README, `AGENTS.md` en `TODO.md` bijgewerkt
+- Fonts komen nu uit de privé-repo `mieras/fonts` in plaats van `All-This/fonts`, met een eigen read-only token (`FONTS_URL` en `FONTS_TOKEN` in Netlify en `.env`); `FONTS_URL` staat ingevuld in `.env.example`
 - Netlify: bouwt met `npm ci && npm run build`, zodat er geen oude pakketten uit de cache meekomen
 - `@netlify/blobs` en `@types/node` staan nu expliciet in `package.json`: na een schone installatie ontbraken ze en faalden build en typecheck
 
 ### Beveiliging
 - Kwetsbare pakketten bijgewerkt zonder majors (o.a. `vite` 8.4.5, `cross-spawn` 7.1.2, `undici`, `ws`, `dompurify`, `zod`): kritieke audit-meldingen van 2 naar 0, hoge van 10 naar 8. De overige hoge zitten in de Sanity-CLI en `svgo` (alleen ontwikkelen en bouwen) en wachten op updates van Sanity en Astro
+- `SANITY_API_READ_TOKEN` wordt pas op de server uitgelezen (`getSecret()` uit `astro:env/server`), zodat de waarde niet meer in de serverbundel staat.
 
 ## [2026-12-21]
 

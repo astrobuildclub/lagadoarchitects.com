@@ -5,7 +5,6 @@ Openstaande projecttaken. Afgeronde items → regel in `CHANGELOG.md` onder `[Un
 ## Setup
 - [x] GitHub-repo `mieras/lagadoarchitects.com` (remote + eerste push)
 - [x] Netlify-site (team All This, wordt MIERAS): https://lagadoarchitects.netlify.app/
-- [ ] Fonts: `abc-areal` uit `All-This/fonts` naar een eigen privé-repo, daarna `FONTS_URL` en `FONTS_TOKEN` in Netlify en `.env` vervangen (vóór 31-03-2027)
 - [ ] DNS bij cloud86 koppelen (alleen A/CNAME) → `lagadoarchitects.com`
 - [ ] Notion-pagina / SLA (optioneel)
 
