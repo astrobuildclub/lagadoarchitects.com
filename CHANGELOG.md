@@ -17,6 +17,9 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 - Netlify: bouwt met `npm ci && npm run build`, zodat er geen oude pakketten uit de cache meekomen
 - `@netlify/blobs` en `@types/node` staan nu expliciet in `package.json`: na een schone installatie ontbraken ze en faalden build en typecheck
 
+### Beveiliging
+- `SANITY_API_READ_TOKEN` wordt pas op de server uitgelezen (`getSecret()` uit `astro:env/server`), zodat de waarde niet meer in de serverbundel staat.
+
 ## [2026-12-21]
 
 ### Onderhoud
