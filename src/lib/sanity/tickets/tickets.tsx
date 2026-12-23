@@ -491,10 +491,10 @@ function Tickets({ opties }: { opties: Instellingen }) {
     return () => document.removeEventListener('visibilitychange', zichtbaar);
   }, [laad]);
 
-  // Net verstuurd: het ticket is een paar tellen onderweg
+  // Net verstuurd: het ticket is een paar tellen onderweg. De laatste keer is na ONDERWEG, voor "Niet bevestigd".
   useEffect(() => {
     if (!verstuurd) return;
-    const timers = [5000, 15000, 40000].map((ms) => setTimeout(laad, ms));
+    const timers = [5000, 15000, 40000, ONDERWEG + 5000].map((ms) => setTimeout(laad, ms));
     return () => timers.forEach(clearTimeout);
   }, [verstuurd, laad]);
 
