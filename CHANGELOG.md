@@ -13,6 +13,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Onderhoud
 - Repo verhuisd van `astrobuildclub` naar `mieras`; README, `AGENTS.md` en `TODO.md` bijgewerkt
+- Fonts komen nu uit de privé-repo `mieras/fonts` in plaats van `All-This/fonts`, met een eigen read-only token (`FONTS_URL` en `FONTS_TOKEN` in Netlify en `.env`); `FONTS_URL` staat ingevuld in `.env.example`
 - Netlify: bouwt met `npm ci && npm run build`, zodat er geen oude pakketten uit de cache meekomen
 - `@netlify/blobs` en `@types/node` staan nu expliciet in `package.json`: na een schone installatie ontbraken ze en faalden build en typecheck
 
