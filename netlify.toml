@@ -1,5 +1,6 @@
 [build]
-  command = "npm run build"
+  # npm ci: anders kan Netlify oude pakketten uit de cache gebruiken.
+  command = "npm ci && npm run build"
   publish = "dist"
   # exit 0 = build overslaan: alleen .md in de root, .github/, .vscode/ of het archief lagado-content/ gewijzigd
   # (zie _standards/DEPLOY.md). Content komt uit Sanity en heeft geen build nodig.

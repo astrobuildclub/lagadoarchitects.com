@@ -5,7 +5,7 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 Ontwerp (merk, raster, kleur, typografie, ruimte, vorm, beweging): `DESIGN.md`, live op `/brand`. Wijzig je tokens of vormen, werk `DESIGN.md` bij.
 
 ## Project
-- Klant: LAGADO architects · Bedrijf: All This · SLA: TODO
+- Klant: LAGADO architects · Bedrijf: MIERAS · SLA: TODO
 - Stack: Astro 7.3 (server-rendered op Netlify), Sanity (project `unque637`, Studio op `/admin`), Node 22 (zie `.nvmrc`)
 
 ## Werkwijze

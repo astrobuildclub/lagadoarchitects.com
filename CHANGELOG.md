@@ -9,6 +9,12 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ### Gewijzigd
 - Contactgegevens: functie van de contactpersoon in dezelfde kleur als de rest, niet meer grijs
+- Footer: credit is nu "website by mieras.xyz" (staat in Sanity; omgezet met `scripts/sanity/2026-12-23-footer-credit.ts`)
+
+### Onderhoud
+- Repo verhuisd van `astrobuildclub` naar `mieras`; README, `AGENTS.md` en `TODO.md` bijgewerkt
+- Netlify: bouwt met `npm ci && npm run build`, zodat er geen oude pakketten uit de cache meekomen
+- `@netlify/blobs` en `@types/node` staan nu expliciet in `package.json`: na een schone installatie ontbraken ze en faalden build en typecheck
 
 ## [2026-12-21]
 
