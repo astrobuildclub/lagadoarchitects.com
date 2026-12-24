@@ -14,7 +14,7 @@
 //   import { tickets } from './src/lib/sanity/tickets/tickets';
 //   plugins: [..., tickets({ site: 'voorbeeld.nl', mail: 'hallo@bureau.nl', api: import.meta.env.PUBLIC_TICKETS_API })]
 // Zonder `api` is er geen tabblad: zo zet je het per omgeving aan.
-import { Badge, Button, Card, Flex, Select, Spinner, Text, TextArea, TextInput } from '@sanity/ui';
+import { Badge, Button, Card, Flex, Select, Spinner, Tab, TabList, TabPanel, Text, TextArea, TextInput } from '@sanity/ui';
 import { useCallback, useEffect, useId, useMemo, useState, type ChangeEvent, type ReactNode } from 'react';
 import { definePlugin, useClient, useCurrentUser } from 'sanity';
 
@@ -35,6 +35,10 @@ const TEKSTEN = {
     terug: 'Terug naar tickets',
     vernieuw: 'Vernieuwen',
     leeg: 'Nog geen tickets.',
+    open: 'Open',
+    afgerond: 'Afgerond',
+    leegOpen: 'Geen open tickets.',
+    leegAfgerond: 'Nog geen afgeronde tickets.',
     laadfout: 'De tickets konden niet worden geladen. Vernieuw de pagina.',
     statusfout: 'De status is nu niet op te halen. Je tickets zijn wel bewaard.',
     soort: 'Wat wil je melden?',
@@ -74,6 +78,10 @@ const TEKSTEN = {
     terug: 'Back to tickets',
     vernieuw: 'Refresh',
     leeg: 'No tickets yet.',
+    open: 'Open',
+    afgerond: 'Closed',
+    leegOpen: 'No open tickets.',
+    leegAfgerond: 'No closed tickets yet.',
     laadfout: 'The tickets could not be loaded. Refresh the page.',
     statusfout: 'The status is not available right now. Your tickets are saved.',
     soort: 'What do you want to report?',
@@ -145,6 +153,9 @@ interface Stand {
 
 const LEEG: Velden = { soort: 'Bug', titel: '', omschrijving: '', pagina: '', verwacht: '' };
 const TONEN = { Bezig: 'primary', 'Wacht op klant': 'caution', Klaar: 'positive', Afgewezen: 'critical' } as const;
+
+/** Deze statussen staan onder "Afgerond". Al het andere, ook onbekend, blijft bij "Open" in beeld. */
+const AFGEROND = ['Klaar', 'Afgewezen'];
 
 function TicketIcoon() {
   return (
@@ -460,6 +471,8 @@ function Tickets({ opties }: { opties: Instellingen }) {
   const [fout, setFout] = useState('');
   const [nieuw, setNieuw] = useState(false);
   const [verstuurd, setVerstuurd] = useState(false);
+  const [tab, setTab] = useState<'open' | 'afgerond'>('open');
+  const id = useId();
 
   const laad = useCallback(async () => {
     let gevonden: Ticket[];
@@ -498,6 +511,12 @@ function Tickets({ opties }: { opties: Instellingen }) {
     return () => timers.forEach(clearTimeout);
   }, [verstuurd, laad]);
 
+  const isAfgerond = (ticket: Ticket) => AFGEROND.includes(standen?.[ticket._id]?.status ?? '');
+  const tabs = {
+    open: { label: t.open, leeg: t.leegOpen, tickets: (lijst ?? []).filter((ticket) => !isAfgerond(ticket)) },
+    afgerond: { label: t.afgerond, leeg: t.leegAfgerond, tickets: (lijst ?? []).filter(isAfgerond) },
+  };
+
   return (
     <Card height="fill" overflow="auto">
       <Flex direction="column" gap={5} padding={[4, 5]} style={{ maxWidth: '44rem', marginInline: 'auto' }}>
@@ -530,6 +549,7 @@ function Tickets({ opties }: { opties: Instellingen }) {
             klaar={() => {
               setNieuw(false);
               setVerstuurd(true);
+              setTab('open');
               laad();
             }}
           />
@@ -553,18 +573,40 @@ function Tickets({ opties }: { opties: Instellingen }) {
             {!lijst ? (
               <Spinner muted />
             ) : lijst.length ? (
-              <Flex as="ul" direction="column" gap={3} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                {lijst.map((ticket) => (
-                  <Melding
-                    key={ticket._id}
-                    opties={opties}
-                    t={t}
-                    ticket={ticket}
-                    stand={standen?.[ticket._id]}
-                    onbekend={!!standen && !standen[ticket._id]}
-                  />
-                ))}
-              </Flex>
+              <>
+                <TabList gap={2} aria-label={t.titel}>
+                  {(['open', 'afgerond'] as const).map((naam) => (
+                    <Tab
+                      key={naam}
+                      id={`${id}-${naam}`}
+                      aria-controls={`${id}-lijst`}
+                      label={`${tabs[naam].label} (${tabs[naam].tickets.length})`}
+                      selected={tab === naam}
+                      onClick={() => setTab(naam)}
+                    />
+                  ))}
+                </TabList>
+                <TabPanel id={`${id}-lijst`} aria-labelledby={`${id}-${tab}`}>
+                  {tabs[tab].tickets.length ? (
+                    <Flex as="ul" direction="column" gap={3} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                      {tabs[tab].tickets.map((ticket) => (
+                        <Melding
+                          key={ticket._id}
+                          opties={opties}
+                          t={t}
+                          ticket={ticket}
+                          stand={standen?.[ticket._id]}
+                          onbekend={!!standen && !standen[ticket._id]}
+                        />
+                      ))}
+                    </Flex>
+                  ) : (
+                    <Text size={1} muted>
+                      {tabs[tab].leeg}
+                    </Text>
+                  )}
+                </TabPanel>
+              </>
             ) : (
               !fout && (
                 <Text size={1} muted>

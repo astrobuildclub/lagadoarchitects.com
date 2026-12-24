@@ -8,7 +8,7 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 ## [Unreleased]
 
 ### Toegevoegd
-- Studio: tabblad *Tickets* om een bug, wens of vraag te melden en de status en reacties te volgen (`_standards/TICKETS.md`). Alleen zichtbaar als `PUBLIC_TICKETS_API` is ingevuld
+- Studio: tabblad *Tickets* om een bug, wens of vraag te melden en de status en reacties te volgen, met open en afgeronde tickets apart (`_standards/TICKETS.md`). Alleen zichtbaar als `PUBLIC_TICKETS_API` is ingevuld
 - Handleiding: uitleg *Iets melden* in het algemene deel
 
 ### Gewijzigd

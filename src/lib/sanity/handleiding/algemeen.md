@@ -52,7 +52,7 @@ Staat bovenin het tabblad **Tickets**? Daar meld je wat niet werkt, wat je ander
 
 1. Klik op **Nieuw ticket** en kies of het een bug, een nieuwe feature of een vraag is.
 2. Omschrijf wat er is en op welke pagina. Een screenshot helpt, maar zet er geen wachtwoorden of privégegevens op.
-3. Klik op **Verstuur**. In hetzelfde tabblad zie je daarna de status en onze reacties: klik op een ticket om het te openen.
+3. Klik op **Verstuur**. In hetzelfde tabblad zie je daarna de status en onze reacties: klik op een ticket om het te openen. Wat klaar is, staat onder **Afgerond**.
 
 Staat er *Niet bevestigd* bij een ticket, mail het dan voor de zekerheid. Ligt de site helemaal plat? Mail of bel meteen.
 
