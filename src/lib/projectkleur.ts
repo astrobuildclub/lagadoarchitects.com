@@ -11,6 +11,9 @@ export interface Kaartkleur {
   vlak: string;
   /** Tekst op het vlak: de kleur met het meeste contrast. */
   tekst: string;
+  /** De kleur als grote tekst op de paginakleur, per thema bijgesteld tot minstens 3:1. */
+  opLicht: string;
+  opDonker: string;
 }
 
 type Rgb = [number, number, number];
@@ -37,6 +40,24 @@ function luminance([r, g, b]: Rgb) {
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   };
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+// Luminantie van --color-bg in tokens.scss: licht oklch(99% 0 0), donker oklch(17% 0 0). Bij oklch-grijs is dat L³.
+const BG_LICHT = 0.99 ** 3;
+const BG_DONKER = 0.17 ** 3;
+
+/**
+ * Dezelfde kleur, leesbaar als grote tekst (WCAG 1.4.3: 3:1). Haalt de kleur dat niet, dan mengen we in
+ * stapjes van 4% zwart (lichte pagina) of wit (donkere pagina) bij tot het wel klopt; de tint blijft herkenbaar.
+ */
+function leesbaar(rgb: Rgb, bg: number): string {
+  const doel = bg > 0.5 ? 0 : 255;
+  for (let mix = 0; mix <= 1; mix += 0.04) {
+    const kleur = rgb.map((c) => Math.round(c + (doel - c) * mix)) as Rgb;
+    const l = luminance(kleur);
+    if ((Math.max(l, bg) + 0.05) / (Math.min(l, bg) + 0.05) >= 3) return hexToOklch(toHex(kleur))!;
+  }
+  return bg > 0.5 ? ZWART : WIT;
 }
 
 /**
@@ -91,5 +112,5 @@ export async function kaartkleur(p: Project): Promise<Kaartkleur> {
   // Contrast met wit (L=1) tegen zwart (L≈0.0277 voor oklch 18%): kies de hoogste ratio.
   const metWit = 1.05 / (l + 0.05);
   const metZwart = (l + 0.05) / (0.0277 + 0.05);
-  return { vlak: hexToOklch(toHex(rgb))!, tekst: metWit >= metZwart ? WIT : ZWART };
+  return { vlak: hexToOklch(toHex(rgb))!, tekst: metWit >= metZwart ? WIT : ZWART, opLicht: leesbaar(rgb, BG_LICHT), opDonker: leesbaar(rgb, BG_DONKER) };
 }

@@ -4,6 +4,19 @@ import { RESULTAAT } from '../../src/lib/waarden';
 import { KleurInput } from '../components/KleurInput';
 import { opties } from '../helpers';
 
+/** Vrije tekst naast `resultaat`, alleen zichtbaar bij de keuze *Anders*. */
+const resultaatAnders = defineField({
+  name: 'resultaatAnders',
+  title: 'Eigen resultaat',
+  description: 'Bv. Longlist, Runner-up of Eervolle vermelding.',
+  type: 'string',
+  hidden: ({ parent }) => parent?.resultaat !== 'anders',
+  validation: (r) =>
+    r.custom((tekst, ctx) =>
+      (ctx.parent as { resultaat?: string } | undefined)?.resultaat === 'anders' && !tekst?.trim() ? 'Typ het resultaat, of kies een vaste optie' : true,
+    ),
+});
+
 /**
  * Beeld met verplichte alt-tekst (WCAG 1.1.1). Een leeg tekstveld bestaat niet in Sanity,
  * daarom `decoratief`: aan = `alt=""` op de site.
@@ -188,6 +201,7 @@ export const awardItem = defineType({
     defineField({ name: 'jaar', title: 'Jaar', type: 'number' }),
     defineField({ name: 'naam', title: 'Naam', type: 'string' }),
     defineField({ name: 'resultaat', title: 'Resultaat', type: 'string', options: { list: opties(RESULTAAT), layout: 'radio', direction: 'horizontal' } }),
+    resultaatAnders,
     projectRef,
   ],
   preview: { select: { title: 'naam', subtitle: 'jaar' } },
@@ -202,6 +216,7 @@ export const listItem = defineType({
     defineField({ name: 'jaar', title: 'Jaar', type: 'number' }),
     defineField({ name: 'naam', title: 'Naam (awards)', type: 'string' }),
     defineField({ name: 'resultaat', title: 'Resultaat (awards)', type: 'string', options: { list: opties(RESULTAAT) } }),
+    resultaatAnders,
     defineField({ name: 'medium', title: 'Medium (pers)', type: 'string' }),
     defineField({ name: 'titel', title: 'Titel (pers)', type: 'string' }),
     defineField({ name: 'url', title: 'URL', type: 'url' }),

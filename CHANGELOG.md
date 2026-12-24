@@ -7,7 +7,13 @@ Categorieën: **Toegevoegd**, **Gewijzigd**, **Opgelost**, **Verwijderd**, **Bev
 
 ## [Unreleased]
 
+### Toegevoegd
+- Blok *Team*: personen naast elkaar met een vierkante foto in een projectvorm (schuin, recht, rond; geen hover), naam, rol, omschrijving en een lijst social links. Het veld `linkedin` is vervangen door `links`; het blok was nog nergens gebruikt
+- Blok *Beeld*: optionele link met label, URL en *Openen in nieuw venster*, bv. voor een still die naar een tv-uitzending gaat
+- Awards: resultaat *Anders, namelijk…* met een vrij tekstveld (`resultaatAnders`), in de lijst en bij projecten
+
 ### Gewijzigd
+- Projectpagina: de vraag begint in de tekstkleur en loopt bij scrollen vol met de projectkleur (was andersom). De kleur wordt per thema bijgesteld tot minstens 3:1 contrast
 - Contactgegevens: functie van de contactpersoon in dezelfde kleur als de rest, niet meer grijs
 - Footer: credit is nu "website by mieras.xyz" (staat in Sanity; omgezet met `scripts/sanity/2026-12-23-footer-credit.ts`)
 

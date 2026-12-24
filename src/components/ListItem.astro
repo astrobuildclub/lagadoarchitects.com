@@ -1,12 +1,11 @@
 ---
 // Eén regel in een pers- of awardlijst (blocks/List.astro): jaar, tekst (evt. link), resultaat, project.
 // Layout (twee kolommen vanaf 48rem) staat in List.astro: de li is een subgrid van de lijst.
-import { label } from '../lib/labels';
-
 interface Props {
   jaar?: number;
   titel?: string;
   url?: string;
+  /** Tekst zoals getoond (resultaatTekst in lib/labels.ts). */
   resultaat?: string;
   project?: { slug: string; title: string };
   /** Achter "Toon alles": verborgen tot de knop is ingedrukt. */
@@ -20,7 +19,7 @@ const { jaar, titel, url, resultaat, project, meer = false } = Astro.props;
   <div class="list-item__inhoud">
     <p class="list-item__tekst">
       {url ? <a href={url} rel="noopener">{titel}</a> : titel}
-      {resultaat && <span class="muted"> ({label(resultaat)})</span>}
+      {resultaat && <span class="muted"> ({resultaat})</span>}
     </p>
     {project && <a class="list-item__project" href={`/projecten/${project.slug}`}>{project.title}</a>}
   </div>

@@ -12,7 +12,7 @@ Status: kleur, typografie, ruimte en vorm staan op de site. Het kinetische woord
 
 ## 1. Merk in het kort
 
-Lagado ontwerpt woningen en verbouwingen. De vormtaal komt uit het werk zelf: **recht, schuin en afgerond**. Een gevel, een dakvlak, een boog. Dezelfde drie ingrepen keren terug in het woordmerk, in de projectkaarten en in de beelden bij de diensten.
+Lagado ontwerpt woningen en verbouwingen. De vormtaal komt uit het werk zelf: **recht, schuin en afgerond**. Een gevel, een dakvlak, een boog. Dezelfde drie ingrepen keren terug in het woordmerk, in de projectkaarten en in de beelden bij de diensten en het team.
 
 Referenties: potloodschetsen op stippenpapier, de letterspecimens van Studio Feixen Fonts (gekleurde tegels, dikke vormen). De site zelf blijft rustig en neutraal: de projecten en hun beelden zijn het onderwerp, de vorm en kleur zijn de stem.
 
