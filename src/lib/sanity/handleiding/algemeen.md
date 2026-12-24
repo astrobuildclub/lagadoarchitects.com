@@ -46,6 +46,16 @@ Knoppen staan hieronder met hun Nederlandse naam en, tussen haakjes, de Engelse.
 - De site plaatst alleen cookies na toestemming. Video's van YouTube of Vimeo vragen toestemming op de video zelf.
 - Zet geen persoonsgegevens van anderen op de site (namen, foto's van herkenbare mensen) zonder hun akkoord.
 
+## Iets melden
+
+Staat bovenin het tabblad **Tickets**? Daar meld je wat niet werkt, wat je anders wilt of wat je wilt weten.
+
+1. Klik op **Nieuw ticket** en kies of het een bug, een nieuwe feature of een vraag is.
+2. Omschrijf wat er is en op welke pagina. Een screenshot helpt, maar zet er geen wachtwoorden of privégegevens op.
+3. Klik op **Verstuur**. In hetzelfde tabblad zie je daarna de status en onze reacties: klik op een ticket om het te openen. Wat klaar is, staat onder **Afgerond**.
+
+Staat er *Niet bevestigd* bij een ticket, mail het dan voor de zekerheid. Ligt de site helemaal plat? Mail of bel meteen.
+
 ## Hulp nodig
 
 - **Wijziging niet zichtbaar?** Controleer of je hebt gepubliceerd. Wacht een paar minuten en herlaad de pagina.

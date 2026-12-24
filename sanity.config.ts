@@ -14,6 +14,7 @@ import { handleiding } from './src/lib/sanity/handleiding/handleiding';
 import algemeen from './src/lib/sanity/handleiding/algemeen.md?raw';
 import site from './docs/handleiding.md?raw';
 import { statistiek } from './src/lib/sanity/statistiek/statistiek';
+import { tickets } from './src/lib/sanity/tickets/tickets';
 import { SINGLETONS, schemaTypes } from './schema';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'unque637';
@@ -72,6 +73,8 @@ export default defineConfig({
     }),
     // Tabblad Statistiek: de Umami-deelpagina, link in Site-instellingen → Statistiek (standards/SANITY.md §8).
     statistiek({ site: 'lagadoarchitects.com' }),
+    // Tabblad Tickets: meldingen van de redactie (standards/TICKETS.md). Zonder PUBLIC_TICKETS_API geen tabblad.
+    tickets({ site: 'lagadoarchitects.com', mail: 'studio@mieras.xyz', api: import.meta.env.PUBLIC_TICKETS_API }),
     handleiding({ inhoud: [site, algemeen] }),
     nlNLLocale(),
   ],
