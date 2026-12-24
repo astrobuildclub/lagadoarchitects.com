@@ -80,16 +80,16 @@ Projectverhalen, de home en pagina's als *Over* bestaan uit bouwstenen. Met **+ 
 | **Tekst** | Lopende tekst met koppen, links, lijstjes |
 | **Statement** | Eén grote uitspraak |
 | **Citaat** | Quote met naam |
-| **Beeld** | Eén beeld, in verschillende breedtes |
+| **Beeld** | Eén beeld, in verschillende breedtes, eventueel met een link (zie hieronder) |
 | **Galerij** | Meerdere beelden |
 | **Beeld naast tekst** | Beeld en tekst naast elkaar |
 | **Voor en na** | Twee beelden met een schuifje ertussen |
 | **Video** | Video van YouTube of Vimeo (bezoekers geven eerst toestemming, zie hieronder) |
 | **Kleurpalet** | De kleuren van het project (uit *Beeld & weergave*) |
 | **Projecten** | Een raster met projecten: alle, uitgelicht, een vaste selectie of een filter |
-| **Team** | Teamleden met foto |
+| **Team** | Teamleden naast elkaar met foto, naam, rol, omschrijving en social links (zie hieronder) |
 | **Diensten** | Wat LAGADO doet, in drie weergaven (zie hieronder) |
-| **Pers of awards** | Lijst met publicaties of prijzen |
+| **Pers of awards** | Lijst met publicaties of prijzen. Staat het resultaat van een award er niet bij, kies dan *Anders, namelijk…* en typ het zelf |
 | **Logo's** | Logo's van opdrachtgevers of partners |
 | **Downloads** | Bestanden om te downloaden |
 | **Afsluitende actie** | Afsluiter met een knop (bv. naar Contact) |
@@ -103,6 +103,14 @@ Projectverhalen, de home en pagina's als *Over* bestaan uit bouwstenen. Met **+ 
 - **Vormen**: een strook met donkere vormen over een groot achtergrondbeeld.
 
 In het raster wordt een beeld vierkant bijgesneden, in de fotostrook staand (3:4). Zet het focuspunt op wat altijd in beeld moet blijven.
+
+### Team
+
+Per persoon een naam, rol, foto, omschrijving en zoveel **social links** als je wilt (een label en een URL, bv. *LinkedIn*). De foto wordt vierkant bijgesneden in een van de drie projectvormen; de vorm volgt de volgorde: schuin, recht, rond. Zet het focuspunt op het gezicht. Zonder foto staat alleen de tekst er.
+
+### Beeld met een link
+
+Onder **Link** bij de bouwsteen *Beeld* vul je een label en een URL in. Het beeld is dan klikbaar en het label staat eronder. Met **Openen in nieuw venster** blijft de site open staan. Handig voor een video die niet op YouTube of Vimeo staat, zoals een tv-uitzending: plaats een still en link naar de uitzending.
 
 ### Video
 

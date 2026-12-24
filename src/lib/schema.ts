@@ -70,6 +70,8 @@ const awardItem = z.object({
   jaar: z.number().optional(),
   naam: text,
   resultaat: z.enum(RESULTAAT).optional(),
+  /** Eigen tekst bij `resultaat: anders`. */
+  resultaatAnders: text,
   project: text,
 });
 
@@ -103,6 +105,8 @@ const textBlock = z.object({
 const imageBlock = imageRef.extend({
   type: z.literal('image'),
   breedte: z.enum(BREEDTE).default('content'),
+  /** Link op het beeld, met het label eronder. Zonder URL geen link. */
+  link: link.extend({ nieuwVenster: z.boolean().default(false) }).optional(),
 });
 
 const galleryBlock = z.object({
@@ -183,15 +187,17 @@ const statementBlock = z.object({
 const teamBlock = z.object({
   type: z.literal('team'),
   kop: text,
-  personen: z.array(
-    z.object({
-      naam: z.string(),
-      rol: text,
-      foto: imageRef.pick({ src: true, alt: true }).optional(),
-      bio: rich,
-      linkedin: text,
-    }),
-  ),
+  personen: z
+    .array(
+      z.object({
+        naam: invulplek,
+        rol: text,
+        foto: imageRef.pick({ src: true, alt: true }).optional(),
+        bio: rich,
+        links: z.array(link).default([]),
+      }),
+    )
+    .default([]),
 });
 
 const listBlock = z.object({

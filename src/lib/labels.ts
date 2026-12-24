@@ -20,9 +20,14 @@ const LABELS: Record<string, string> = {
   winnaar: 'Winnaar',
   genomineerd: 'Genomineerd',
   finalist: 'Finalist',
+  anders: 'Anders, namelijk…',
 };
 
 export const label = (value: string) => LABELS[value] ?? value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, ' ');
+
+/** Resultaat van een award zoals het op de site staat: de vaste keuze, of bij *Anders* de eigen tekst. */
+export const resultaatTekst = (item: { resultaat?: string; resultaatAnders?: string }) =>
+  item.resultaat === 'anders' ? item.resultaatAnders?.trim() || undefined : item.resultaat && label(item.resultaat);
 
 /** Swatch per filterkleur (KLEUR in schema.ts). Altijd samen met het tekstlabel tonen (WCAG 1.4.1). */
 export const KLEUR_SWATCH: Record<string, string> = {

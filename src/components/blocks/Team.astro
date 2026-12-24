@@ -1,57 +1,149 @@
 ---
+// Team: personen naast elkaar, elk met een vierkante foto in een van de drie projectvormen (styles/vorm.css).
+// Zelfde ritme als het dienstenraster (Services.astro), maar zonder hover: er valt niets te openen.
 import Img from '../Img.astro';
 import RichText from '../RichText.astro';
 import { has, type BlockProps } from './scope';
 
 type Props = BlockProps<'team'>;
 const { block } = Astro.props;
-const personen = block.personen.map((p) => ({ ...p, image: p.foto?.src }));
+// Per zes, zodat twee rijen van drie niet dezelfde kolommen herhalen (als in Services.astro).
+const VORMEN = ['schuin', 'recht', 'rond', 'rond', 'schuin', 'recht'] as const;
+const personen = block.personen
+  .filter((p) => has(p.naam))
+  .map((p) => ({ ...p, links: p.links.filter((l) => has(l.label) && has(l.href)) }));
+const Naam = has(block.kop) ? 'h3' : 'h2';
 ---
 
-<section class="team popout">
-  {has(block.kop) && <h2>{block.kop}</h2>}
-  <ul role="list">
-    {
-      personen.map((p) => (
-        <li class="persoon">
-          {p.image && <Img src={p.image} alt={p.foto!.alt} sizes="(min-width: 48rem) 20rem, 100vw" widths={[400, 800]} />}
-          <div>
-            <h3>{p.naam}</h3>
-            {has(p.rol) && <p class="muted">{p.rol}</p>}
-            {has(p.bio) && <div class="prose"><RichText value={p.bio} /></div>}
-            {has(p.linkedin) && <p><a href={p.linkedin} rel="noopener">LinkedIn</a></p>}
-          </div>
-        </li>
-      ))
-    }
-  </ul>
-</section>
+{
+  personen.length > 0 && (
+    <section class="team feature">
+      {has(block.kop) && <h2 class="team__kop">{block.kop}</h2>}
+      <ul role="list" class="team__raster">
+        {personen.map((p, i) => (
+          <li class="team__persoon">
+            {p.foto?.src && (
+              <div class="team__vorm" data-vorm={VORMEN[i % VORMEN.length]}>
+                <Img src={p.foto.src} alt={p.foto.alt} sizes="(min-width: 60rem) 22rem, (min-width: 36rem) 45vw, 90vw" />
+              </div>
+            )}
+            <div class="team__tekst">
+              <Naam class="team__naam">{p.naam}</Naam>
+              {has(p.rol) && <p class="team__rol">{p.rol}</p>}
+              {has(p.bio) && <div class="team__bio"><RichText value={p.bio} /></div>}
+              {p.links.length > 0 && (
+                <ul role="list" class="team__links">
+                  {p.links.map((l) => (
+                    <li>
+                      <a href={l.href} rel={/^https?:/.test(l.href) ? 'noopener' : undefined}>
+                        {l.label}<span class="visually-hidden"> van {p.naam}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 <style>
-  ul {
+  .team {
     display: grid;
     gap: var(--space-l);
-    margin-block-start: var(--space-m);
   }
-  .persoon {
+  .team__kop {
+    font-size: var(--step-4);
+    font-weight: 400;
+    line-height: 1.125;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .team__raster {
     display: grid;
-    gap: var(--space-m);
+    grid-template-columns: repeat(var(--kolommen, 1), minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-xl) var(--space-2xl);
   }
-  @media (min-width: 48rem) {
-    .persoon {
-      grid-template-columns: 20rem 1fr;
-      align-items: start;
+  @media (min-width: 36rem) {
+    .team__raster {
+      --kolommen: 2;
     }
   }
-  .persoon :global(img) {
+  @media (min-width: 60rem) {
+    .team__raster {
+      --kolommen: 3;
+    }
+  }
+  .team__persoon {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .team__vorm {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--vorm-radius);
+    clip-path: var(--vorm-clip);
+  }
+  .team__vorm[data-vorm='recht'] {
+    --vorm-radius: var(--space-xs);
+  }
+  .team__vorm[data-vorm='schuin'] {
+    --vorm-schuin: 20%;
+  }
+  .team__vorm :global(img) {
+    display: block;
     inline-size: 100%;
-    aspect-ratio: 4 / 5;
+    block-size: 100%;
     object-fit: cover;
   }
-  .persoon h3 {
-    font-size: var(--step-2);
+  .team__tekst {
+    font-size: var(--step-0);
+    line-height: 1.2;
+    text-wrap: pretty;
   }
-  .persoon .prose {
-    margin-block-start: var(--space-s);
+  .team__bio :global(p) {
+    margin: 0;
+  }
+  .team__naam,
+  .team__rol {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .team__naam {
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .team__rol {
+    margin-block-start: var(--space-3xs);
+    color: var(--color-muted);
+  }
+  .team__bio {
+    margin-block-start: var(--space-2xs);
+  }
+  .team__bio :global(p + p) {
+    margin-block-start: 0.75em;
+  }
+  .team__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    margin-block-start: var(--space-xs);
+    font-size: var(--step--1);
+  }
+  .team__links a {
+    display: inline-block;
+    padding-block: var(--space-3xs); /* raakvlak ≥ 24px (WCAG 2.5.8) */
+    color: inherit;
+    text-underline-position: from-font;
+  }
+  .team__links a:hover {
+    text-decoration-thickness: 2px;
   }
 </style>

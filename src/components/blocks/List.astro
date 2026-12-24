@@ -9,6 +9,7 @@
 import ListItem from '../ListItem.astro';
 import RichText from '../RichText.astro';
 import { cleanItems, getProjects, itemsFromPage } from '../../lib/content';
+import { resultaatTekst } from '../../lib/labels';
 import { has, type BlockProps } from './scope';
 
 type Props = BlockProps<'list'>;
@@ -19,7 +20,7 @@ const items = (block.limit ? source.slice(0, block.limit) : source).map((item) =
   jaar: item.jaar,
   titel: block.soort === 'pers' ? [item.medium, item.titel].filter(has).join(' — ') : item.naam,
   url: has(item.url) ? item.url : undefined,
-  resultaat: block.soort === 'awards' ? item.resultaat : undefined,
+  resultaat: block.soort === 'awards' ? resultaatTekst(item) : undefined,
   project: projects.find((p) => p.slug === item.project),
 }));
 const zichtbaar = block.zichtbaar && block.zichtbaar < items.length ? block.zichtbaar : items.length;

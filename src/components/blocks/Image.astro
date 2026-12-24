@@ -1,4 +1,6 @@
 ---
+// Eén beeld. Met een link (bv. een still die naar een tv-uitzending gaat) zijn beeld en label samen één link:
+// één tabstop, en het label is de zichtbare aanwijzing dat je kunt klikken.
 import Img from '../Img.astro';
 import { has, type BlockProps } from './scope';
 
@@ -11,12 +13,29 @@ const sizes = {
   feature: '(min-width: 80rem) 66rem, 100vw',
   full: '100vw',
 }[block.breedte];
+const link = block.link && has(block.link.href) && has(block.link.label) ? block.link : undefined;
+const extern = !!link && /^https?:\/\//.test(link.href);
 ---
 
 {
   image && (
     <figure class:list={['image', block.breedte]}>
-      <Img src={image} alt={block.alt} sizes={sizes} priority={index === 0} />
+      {link ? (
+        <a
+          class="image__link"
+          href={link.href}
+          target={link.nieuwVenster ? '_blank' : undefined}
+          rel={extern || link.nieuwVenster ? 'noopener' : undefined}
+        >
+          <Img src={image} alt={block.alt} sizes={sizes} priority={index === 0} />
+          <span class="image__label">
+            <span class="image__tekst">{link.label}</span>
+            {link.nieuwVenster && <><span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opent in nieuw venster)</span></>}
+          </span>
+        </a>
+      ) : (
+        <Img src={image} alt={block.alt} sizes={sizes} priority={index === 0} />
+      )}
       {has(block.caption) && <figcaption>{block.caption}</figcaption>}
     </figure>
   )
@@ -26,7 +45,24 @@ const sizes = {
   .image :global(img) {
     inline-size: 100%;
   }
-  .full figcaption {
+  .full :is(figcaption, .image__label) {
     padding-inline: var(--gutter);
+  }
+  .image__link {
+    display: block;
+    text-decoration: none;
+  }
+  .image__label {
+    display: block;
+    margin-block-start: var(--space-2xs);
+    font-size: var(--step-0);
+    line-height: 1.2;
+  }
+  .image__tekst {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+  .image__link:hover .image__tekst {
+    text-decoration-thickness: 2px;
   }
 </style>

@@ -17,4 +17,4 @@ export const BREEDTE = ['content', 'popout', 'feature', 'full'] as const;
 export const HOMEPAGE_GROOTTE = ['mini', 'klein', 'hoog', 'toren', 'breed', 'groot', 'lang'] as const;
 /** Vorm van de kaart in het homeraster; leeg = afgeleid van de eerste `vorm`. */
 export const KAARTVORM = ['ovaal', 'afgerond', 'zacht', 'recht', 'schuin'] as const;
-export const RESULTAAT = ['winnaar', 'genomineerd', 'finalist'] as const;
+export const RESULTAAT = ['winnaar', 'genomineerd', 'finalist', 'anders'] as const; // anders = eigen tekst in `resultaatAnders`

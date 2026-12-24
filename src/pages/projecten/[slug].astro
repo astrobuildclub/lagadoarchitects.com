@@ -87,7 +87,7 @@ const jsonLd = [
 
     {
       project.vraag && (
-        <p class="project-vraag popout" data-ink style={`--vraag-kleur: ${kleur.vlak}`}>
+        <p class="project-vraag popout" data-ink style={`--vraag-licht: ${kleur.opLicht}; --vraag-donker: ${kleur.opDonker}`}>
           <span class="project-vraag__label">Vraag</span>
           {project.vraag.split(' ').map((woord, i) => (
             <>
@@ -189,14 +189,13 @@ const jsonLd = [
     text-wrap: balance;
     color: var(--color-fg);
   }
-  /* Inkleuren bij scrollen (ink-in.ts): in de projectkleur tot het woord aan de beurt is, dan de
-     tekstkleur. Zonder JS of met reduced motion staat alles in de tekstkleur (WCAG-contrast). */
+  /* Inkleuren bij scrollen (ink-in.ts): in de tekstkleur tot het woord aan de beurt is, dan de projectkleur
+     (per thema bijgesteld tot 3:1, projectkleur.ts). Zonder JS of met reduced motion blijft alles in de tekstkleur. */
   .project-vraag[data-ink-on] .ink {
-    color: var(--vraag-kleur);
     transition: color 0.35s var(--ease);
   }
   .project-vraag[data-ink-on] .ink.is-in {
-    color: var(--color-fg);
+    color: light-dark(var(--vraag-licht), var(--vraag-donker));
   }
   .project-vraag__label {
     display: block;

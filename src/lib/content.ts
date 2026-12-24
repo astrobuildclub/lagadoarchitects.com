@@ -100,7 +100,7 @@ export async function getNextProject(current: Project): Promise<Project | undefi
 // ── Opschonen van placeholders ─────────────────────────────
 // Lege velden komen uit Sanity niet mee; items met alleen een jaar of resultaat tonen we niet.
 export const hasContent = (item: Record<string, unknown>) =>
-  Object.entries(item).some(([k, v]) => k !== 'jaar' && k !== 'resultaat' && typeof v === 'string' && v.trim() !== '');
+  Object.entries(item).some(([k, v]) => !['jaar', 'resultaat', 'resultaatAnders'].includes(k) && typeof v === 'string' && v.trim() !== '');
 
 export const cleanItems = <T extends Record<string, unknown>>(items: T[]) => items.filter(hasContent);
 

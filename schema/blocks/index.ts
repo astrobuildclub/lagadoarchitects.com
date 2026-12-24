@@ -64,6 +64,32 @@ export const image = defineType({
   fields: [
     defineField({ name: 'beeld', title: 'Beeld', type: 'beeld', validation: (r) => r.required() }),
     defineField({ name: 'breedte', title: 'Breedte', type: 'string', options: { list: opties(BREEDTE), layout: 'radio', direction: 'horizontal' }, initialValue: 'content' }),
+    defineField({
+      name: 'link',
+      title: 'Link',
+      description: 'Optioneel: maakt het beeld klikbaar, met het label eronder. Bv. een still met een link naar een tv-uitzending.',
+      type: 'object',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({
+          name: 'label',
+          title: 'Label',
+          description: 'Bv. Bekijk de aflevering bij BinnensteBuiten',
+          type: 'string',
+          validation: (r) =>
+            r.custom((label, ctx) => ((ctx.parent as { href?: string } | undefined)?.href && !label?.trim() ? 'Vul een label in: dat vertelt waar de link heen gaat' : true)),
+        }),
+        defineField({
+          name: 'href',
+          title: 'URL',
+          description: 'Volledige URL, intern pad (/projecten) of mailto:',
+          type: 'string',
+          validation: (r) =>
+            r.custom((href, ctx) => ((ctx.parent as { label?: string } | undefined)?.label && !href?.trim() ? 'Vul een URL in, anders staat er geen link' : true)),
+        }),
+        defineField({ name: 'nieuwVenster', title: 'Openen in nieuw venster', type: 'boolean', initialValue: false }),
+      ],
+    }),
   ],
   preview: { select: { title: 'beeld.alt', media: 'beeld', breedte: 'breedte' }, prepare: ({ title, media, breedte }) => ({ title: title || 'Beeld', subtitle: `Beeld · ${breedte ?? 'content'}`, media }) },
 });
@@ -239,6 +265,7 @@ export const team = defineType({
   name: 'team',
   title: 'Team',
   type: 'object',
+  description: 'Teamleden naast elkaar, elk met een foto in een van de drie projectvormen.',
   fields: [
     kop,
     defineField({
@@ -252,9 +279,9 @@ export const team = defineType({
           fields: [
             defineField({ name: 'naam', title: 'Naam', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'rol', title: 'Rol', type: 'string' }),
-            defineField({ name: 'foto', title: 'Foto', type: 'beeld' }),
-            defineField({ name: 'bio', title: 'Bio', type: 'richText' }),
-            defineField({ name: 'linkedin', title: 'LinkedIn', type: 'url' }),
+            defineField({ name: 'foto', title: 'Foto', description: 'Wordt vierkant bijgesneden, in een vorm die de volgorde volgt (schuin, recht, rond). Zet het focuspunt op het gezicht.', type: 'beeld' }),
+            defineField({ name: 'bio', title: 'Omschrijving', type: 'richText' }),
+            defineField({ name: 'links', title: 'Social links', description: 'Bv. LinkedIn of Instagram. Het label staat als tekstlink onder de omschrijving.', type: 'array', of: [{ type: 'link' }] }),
           ],
           preview: { select: { title: 'naam', subtitle: 'rol', media: 'foto' } },
         }),

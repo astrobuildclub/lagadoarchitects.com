@@ -2,8 +2,8 @@
 // `[data-ink]` met per woord een `.ink`-span).
 //
 // Hoe het werkt:
-// - Zonder JS of met reduced motion staat de tekst gewoon in kleur.
-// - Met JS krijgt het blok `data-ink-on`: de woorden worden gedimd (CSS).
+// - Zonder JS of met reduced motion staat de tekst gewoon in de tekstkleur.
+// - Met JS krijgt het blok `data-ink-on`: de woorden starten in de tekstkleur en lopen vol met de projectkleur (CSS).
 // - Bij scrollen rekenen we uit hoe ver het blok door het beeld is: 0 als de bovenkant
 //   op 85% van de viewport staat, 1 als de onderkant op 45% staat. Elk woord krijgt
 //   `is-in` zodra de voortgang zijn plek in de zin passeert; een CSS-transitie op `color`
